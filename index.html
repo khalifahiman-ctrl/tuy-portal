@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+  :root {
+    --bg: #f5f8f7;
+    --surface: #ffffff;
+    --surface-2: #f9fbfa;
+    --text: #1d2b2f;
+    --muted: #5f6f74;
+    --border: #dfe7e4;
+    --border-strong: #c9d6d1;
+    --green: #2f8a6b;
+    --green-600: #267558;
+    --green-50: #e8f4ee;
+    --blue: #3f6f9a;
+    --blue-50: #eaf1f8;
+    --amber: #b7791f;
+    --amber-50: #fdf4e3;
+    --red: #c0392b;
+    --red-50: #fcebea;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px rgba(16, 40, 34, .05), 0 4px 16px rgba(16, 40, 34, .05);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font); font-size: 16px; line-height: 1.5;
+    color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  [hidden] { display: none !important; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid rgba(63, 111, 154, .45); outline-offset: 2px; }
+
+  /* ---------- App bar ---------- */
+  .appbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .appbar-inner { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    display: grid; place-items: center; color: #fff;
+  }
+  .brand-text { min-width: 0; flex: 1; }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-chip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); max-width: 46%; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .user-meta { min-width: 0; }
+  .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-role { font-size: 11px; color: var(--muted); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 120px; }
+  .hero { padding: 8px 2px 16px; }
+  .hero h1 { font-size: 22px; line-height: 1.25; margin: 0 0 4px; letter-spacing: -.01em; }
+  .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .step { width: 28px; height: 28px; border-radius: 8px; background: var(--green-50); color: var(--green-600); font-weight: 700; display: grid; place-items: center; font-size: 14px; flex: none; }
+  .card-head h2 { font-size: 17px; margin: 0; }
+  .card-head .hint { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* ---------- Fields ---------- */
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .req { color: var(--red); margin-left: 2px; }
+  .help { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .row-2 .field { margin-bottom: 0; }
+  .card > .row-2:last-child { margin-bottom: 0; }
+  @media (max-width: 420px) { .row-2 { grid-template-columns: 1fr; } }
+
+  .input, .select, .textarea {
+    width: 100%; min-height: 48px; padding: 11px 13px;
+    border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm);
+    background: #fff; font-size: 16px; transition: border-color .15s, box-shadow .15s;
+  }
+  .textarea { min-height: 96px; resize: vertical; }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(63, 111, 154, .15); outline: none; }
+  .input[readonly] { background: var(--surface-2); color: var(--muted); }
+  .select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+
+  .field.invalid .input, .field.invalid .select, .field.invalid .textarea, .field.invalid .combo-input { border-color: var(--red); }
+  .field.invalid .chips .chip { border-color: #e7b4ae; }
+  .error-msg { display: none; color: var(--red); font-size: 13px; margin-top: 6px; font-weight: 500; }
+  .field.invalid .error-msg { display: block; }
+
+  /* ---------- Big choice buttons (category) ---------- */
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 420px) { .choices { grid-template-columns: 1fr; } }
+  .choice {
+    min-height: 64px; border: 1.5px solid var(--border-strong); background: #fff; border-radius: var(--radius-sm);
+    padding: 10px 12px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    transition: border-color .15s, background .15s;
+  }
+  .choice .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--surface-2); color: var(--muted); }
+  .choice .t { font-weight: 600; font-size: 15px; line-height: 1.2; }
+  .choice .s { font-size: 12px; color: var(--muted); }
+  .choice[aria-checked="true"] { border-color: var(--green); background: var(--green-50); }
+  .choice[aria-checked="true"] .ico { background: var(--green); color: #fff; }
+
+  /* ---------- Chips (radio / multi) ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 44px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+    background: #fff; cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .15s, background .15s;
+  }
+  .chip[aria-checked="true"] { border-color: var(--blue); background: var(--blue-50); color: #23496b; font-weight: 600; }
+  .chip.sev-MINOR[aria-checked="true"] { border-color: var(--green); background: var(--green-50); color: var(--green-600); }
+  .chip.sev-MODERATE[aria-checked="true"] { border-color: var(--amber); background: var(--amber-50); color: #8a5a12; }
+  .chip.sev-SERIOUS[aria-checked="true"] { border-color: var(--red); background: var(--red-50); color: var(--red); }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .sev-MINOR .dot { background: var(--green); } .sev-MODERATE .dot { background: var(--amber); } .sev-SERIOUS .dot { background: var(--red); }
+
+  /* ---------- Searchable combobox ---------- */
+  .combo { position: relative; }
+  .combo-input { padding-right: 40px; }
+  .combo-clear { position: absolute; right: 6px; top: 6px; width: 36px; height: 36px; border: 0; background: transparent; border-radius: 8px; color: var(--muted); cursor: pointer; }
+  .combo-list {
+    position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); max-height: 300px; overflow: auto;
+    background: #fff; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: 0 10px 30px rgba(16, 40, 34, .14);
+    margin: 0; padding: 4px; list-style: none;
+  }
+  .combo-opt { padding: 11px 12px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+  .combo-opt .cls { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .combo-opt[aria-selected="true"], .combo-opt:hover { background: var(--blue-50); }
+  .combo-empty { padding: 12px; color: var(--muted); font-size: 14px; }
+  .combo-selected { margin-top: 8px; display: inline-flex; gap: 8px; align-items: center; background: var(--green-50); color: var(--green-600); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+
+  /* ---------- Photo upload ---------- */
+  .photo-drop {
+    border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-2);
+    padding: 18px; text-align: center; cursor: pointer; display: block;
+  }
+  .photo-drop strong { display: block; font-size: 15px; }
+  .photo-drop span { font-size: 13px; color: var(--muted); }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .photo-item { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #eef2f0; border: 1px solid var(--border); }
+  .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-item button { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .6); color: #fff; cursor: pointer; }
+  .photo-item .size { position: absolute; left: 4px; bottom: 4px; font-size: 11px; background: rgba(0, 0, 0, .55); color: #fff; padding: 1px 6px; border-radius: 6px; }
+
+  /* ---------- Buttons ---------- */
+  .btn { min-height: 50px; padding: 12px 20px; border-radius: 12px; border: 0; cursor: pointer; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  a.btn { text-decoration: none; }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-600); }
+  .btn-primary[disabled] { opacity: .6; cursor: progress; }
+  .btn-ghost { background: #fff; color: var(--text); border: 1.5px solid var(--border-strong); }
+  .btn-block { width: 100%; }
+  .submit-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: rgba(255, 255, 255, .96); border-top: 1px solid var(--border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .submit-bar .inner { max-width: 760px; margin: 0 auto; }
+
+  /* ---------- States ---------- */
+  .state { max-width: 520px; margin: 40px auto; text-align: center; padding: 28px 20px; }
+  .state .badge-ico { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 16px; }
+  .state h2 { margin: 0 0 8px; font-size: 21px; }
+  .state p { color: var(--muted); margin: 0 0 8px; }
+  .ok-ico { background: var(--green-50); color: var(--green); }
+  .warn-ico { background: var(--amber-50); color: var(--amber); }
+  .err-ico { background: var(--red-50); color: var(--red); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; text-align: left; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin: 16px 0; font-size: 15px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; word-break: break-all; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .spinner { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--green-50); border-top-color: var(--green); animation: spin .8s linear infinite; margin: 0 auto 14px; }
+  .btn .spinner { width: 18px; height: 18px; border-width: 2px; margin: 0; border-color: rgba(255, 255, 255, .4); border-top-color: #fff; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .notice { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 14px; }
+  .notice-info { background: var(--blue-50); color: #23496b; }
+  .notice-warn { background: var(--amber-50); color: #7a4f10; }
+
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); background: #1d2b2f; color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); }
+  .toast.err { background: var(--red); }
+
+  .mgmt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .mgmt-card { padding: 16px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); }
+  .mgmt-card h3 { margin: 0 0 4px; font-size: 15px; }
+  .mgmt-card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ================= Public PIN form ================= */
+  body.kiosk #reporterEmailField { display: none; }
+  .pin-input { font-size: 28px; letter-spacing: 10px; text-align: center; font-variant-numeric: tabular-nums; }
+  .kiosk-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+
+  /* ================= Management portal ================= */
+  body.is-mgmt main, body.is-mgmt .appbar-inner { max-width: 1180px; }
+  body.is-mgmt #screen-form, body.is-mgmt #screen-success { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .mnav { display: flex; gap: 6px; margin: 0 0 16px; overflow-x: auto; }
+  .mnav-btn { min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .mnav-btn[aria-current="page"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .view-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .view-head h1 { font-size: 20px; margin: 0; }
+  .link-back { border: 0; background: none; color: var(--blue); font-weight: 600; cursor: pointer; padding: 6px 0; font-size: 14px; }
+  .back-to-mgmt { margin-bottom: 8px; }
+
+  .branch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .bcard { text-align: left; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+  .bcard:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .bcard.all { background: linear-gradient(135deg, var(--green-50), var(--blue-50)); }
+  .bcard h3 { margin: 0 0 2px; font-size: 16px; }
+  .bcard .code { font-size: 12px; color: var(--muted); }
+  .bcard .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .bcard .num { font-size: 22px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .bcard .lbl { font-size: 11.5px; color: var(--muted); }
+  .bcard .flag { margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--red); display: flex; gap: 6px; align-items: center; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 14px; }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .filters label.grow { flex: 1 1 220px; }
+  .input-sm, .select.input-sm { min-height: 40px; padding: 7px 10px; font-size: 14px; }
+  .select.input-sm { padding-right: 30px; background-position: calc(100% - 16px) 17px, calc(100% - 11px) 17px; }
+  .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn-sm { min-height: 40px; padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .stat .v { font-size: 26px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 12.5px; color: var(--muted); }
+  .stat.warn .v { color: #8a5a12; } .stat.alert .v { color: var(--red); }
+
+  .panel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .panel-grid > * { min-width: 0; }
+  .panel-wide { grid-column: 1 / -1; }
+  @media (max-width: 900px) { .panel-grid { grid-template-columns: minmax(0, 1fr); } }
+  .table-wrap { overflow-x: auto; }
+  .panel { margin-bottom: 0; }
+  .panel-title { font-size: 15px; margin: 0 0 2px; }
+  .panel-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+
+  /* Charts */
+  .viz { --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --grid: #e6ebe9; font-size: 12px; color: var(--muted); }
+  .hbar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 6px 10px; align-items: center; }
+  .hbar .l { color: var(--text); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbar .track { height: 14px; background: var(--surface-2); border-radius: 4px; position: relative; }
+  .hbar .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); min-width: 2px; }
+  .hbar .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; font-size: 13px; text-align: right; min-width: 2ch; }
+  .hbar .n small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; color: var(--text); font-size: 12.5px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .cols { overflow-x: auto; }
+  .cols svg { width: 100%; min-width: 520px; height: auto; display: block; overflow: visible; }
+  .cols rect.seg:hover { opacity: .8; }
+
+  /* Tables */
+  .table-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+  .table-wrap { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .dtable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .dtable th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .dtable td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .dtable tbody tr { cursor: pointer; }
+  .dtable tbody tr:hover { background: var(--blue-50); }
+  .dtable .mono { font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .dtable thead { display: none; }
+    .dtable, .dtable tbody, .dtable tr, .dtable td { display: block; width: 100%; }
+    .dtable tr { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .dtable td { border: 0; padding: 2px 0; }
+    .dtable td[data-k]::before { content: attr(data-k) ": "; color: var(--muted); font-size: 12px; }
+    .dtable td.cell-name { font-weight: 700; font-size: 15px; }
+    .dtable td.cell-badge { display: inline-block; width: auto; margin: 4px 6px 0 0; }
+    .dtable td.cell-empty, .dtable td.cell-open { display: none; }
+  }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+  .mini-list { list-style: none; margin: 0; padding: 0; }
+  .mini-list li { display: flex; gap: 10px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .mini-list li:hover { background: var(--blue-50); }
+  .mini-list .who { flex: 1; min-width: 0; }
+  .mini-list .who b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-list .who span { font-size: 12px; color: var(--muted); }
+
+  /* Badges: status colours always come with a text label */
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .b-PENDING_REVIEW { background: var(--amber-50); color: #8a5a12; }
+  .b-REVIEWED { background: var(--blue-50); color: #23496b; }
+  .b-REQUIRES_ACTION { background: var(--red-50); color: var(--red); }
+  .b-CLOSED { background: #eef0ef; color: #4b5753; }
+  .b-SERIOUS { background: var(--red-50); color: var(--red); }
+  .b-MODERATE { background: var(--amber-50); color: #8a5a12; }
+  .b-MINOR { background: var(--green-50); color: var(--green-600); }
+  .b-neutral { background: #eef0ef; color: #4b5753; }
+  .b-neutral::before { display: none; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Details */
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+  .detail-side .card, .detail-main .card { margin-bottom: 14px; }
+  .dl { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 8px 14px; margin: 0; font-size: 14.5px; }
+  .dl dt { color: var(--muted); }
+  .dl dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .photo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .photo-slot { aspect-ratio: 1; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--border-strong); display: grid; place-items: center; font-size: 13px; color: var(--muted); cursor: pointer; overflow: hidden; padding: 0; }
+  .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+  .kv-list { font-size: 13.5px; margin-bottom: 12px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+  .kv-list span:nth-child(odd) { color: var(--muted); }
+  .remarks-log { white-space: pre-wrap; background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 13px; grid-column: 1 / -1; }
+  .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .action-row .btn { font-size: 13.5px; min-height: 44px; padding: 8px; }
+  .btn-warn { background: var(--red-50); color: var(--red); border: 1px solid #efc4bf; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-dark { background: #3c4a46; color: #fff; }
+  .timeline { list-style: none; margin: 0 0 12px; padding: 0 0 0 14px; border-left: 2px solid var(--border); }
+  .timeline li { position: relative; padding: 0 0 12px 10px; font-size: 13px; }
+  .timeline li::before { content: ""; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--blue); }
+  .timeline .t { color: var(--muted); font-size: 12px; }
+  .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .85); display: grid; place-items: center; padding: 16px; }
+  .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; }
+  .lightbox button { position: absolute; top: 12px; right: 12px; }
+
+  /* Super Admin settings */
+  .admin-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }
+  .admin-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .admin-form { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; background: var(--surface-2); }
+  .admin-form-title { font-size: 14px; margin: 0 0 12px; }
+  .admin-remove { margin-left: auto; }
+  .help { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .pin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .pin-row:last-child { border-bottom: 0; }
+  .pin-row .pin-name { flex: 1 1 100%; min-width: 0; }
+  .pin-row .pin-name b { display: inline; margin-right: 6px; }
+  .pin-row .pin-name b { font-size: 14px; }
+  .pin-row .pin-name span { color: var(--muted); font-size: 12px; }
+  .pin-code { font: 700 20px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; flex: 1; }
+  .pin-code.hidden-pin { color: var(--muted); letter-spacing: .2em; }
+  .you { font-size: 11px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .b-ACTIVE { background: var(--green-50); color: var(--green-600); }
+  .b-INACTIVE { background: #eef0ef; color: #4b5753; }
+</style>
+
+<title>TUY Child Safety &amp; Health</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+  body.signin-open #app > section:not(#webSignin) { display: none !important; }
+  #webSignin .g-btn { display: inline-flex; align-items: center; gap: 10px; }
+  #webSignin .g-btn svg { width: 20px; height: 20px; }
+  #webSigninMsg { color: var(--red); min-height: 1.4em; }
+  #webSignin .signin-logo { width: min(300px, 80%); height: auto; display: block; margin: 0 auto 22px; }
+  .brand-logo { height: 42px; width: auto; flex: none; display: block; }
+  .web-switch { margin-left: 8px; white-space: nowrap; }
+  @media (max-width: 520px) { .web-switch { padding: 6px 10px; font-size: 12px; } }
+</style>
+  <script>window.TUY_WEB_CONFIG = {"clientId":"","coreUrl":"https://script.google.com/macros/s/AKfycbwjz87-vyob7AQb9U7pn2mSTIkcXZarF2gocbaEk3RuAuEN-9GE16EskCJMAKR6dXlLWQ/exec"};</script>
+  <script>/* web/auth.js — Google sign-in for the GitHub Pages build of the TUY portal.
+ *
+ * The browser asks Google for an access token (scopes: openid email) with an
+ * account chooser, so several Google accounts in one Chrome are fine. Every
+ * API call sends that token to the TUY core, which checks it with Google,
+ * checks that it was issued to this site's OAuth client, and then applies the
+ * USERS allowlist and role rules. Nothing secret lives in this file.
+ *
+ * Tokens last about an hour. When one expires, a sign-in card appears and the
+ * waiting request carries on after the person signs in again.
+ */
+(function () {
+  'use strict';
+  var CFG = window.TUY_WEB_CONFIG;
+  var KEY = 'tuy_token_v1', HINT = 'tuy_hint_v1';
+  var tokenClient = null, gisReady = null, waiters = [], pendingPrompt = '';
+
+  function saved() {
+    try {
+      var t = JSON.parse(localStorage.getItem(KEY) || 'null');
+      return t && t.exp > Date.now() + 60000 ? t : null;
+    } catch (e) { return null; }
+  }
+  function clearToken() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function loadGis() {
+    if (gisReady) return gisReady;
+    gisReady = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.onload = function () {
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: CFG.clientId,
+          scope: 'openid email',
+          callback: onToken,
+          error_callback: function (err) { setStatus(err && err.type === 'popup_closed' ? 'Tetingkap log masuk ditutup. Cuba lagi.' : 'Log masuk tidak berjaya. Cuba lagi.'); setBusy(false); }
+        });
+        resolve();
+      };
+      s.onerror = function () { gisReady = null; reject(new Error('gis')); };
+      document.head.appendChild(s);
+    });
+    return gisReady;
+  }
+
+  function onToken(resp) {
+    setBusy(false);
+    if (!resp || resp.error || !resp.access_token) { setStatus('Log masuk tidak berjaya. Cuba lagi.'); return; }
+    var t = { token: resp.access_token, exp: Date.now() + (Number(resp.expires_in) || 3600) * 1000 };
+    try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {}
+    hideCard();
+    var w = waiters; waiters = [];
+    w.forEach(function (fn) { fn(t.token); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sign-in card (shown on first visit, after expiry, or to switch account)
+  // ---------------------------------------------------------------------------
+  function card() { return document.getElementById('webSignin'); }
+  function setStatus(msg) { var e = document.getElementById('webSigninMsg'); if (e) e.textContent = msg || ''; }
+  function setBusy(on) { var b = document.getElementById('webSigninBtn'); if (b) b.disabled = on; }
+  function showCard(title, prompt) {
+    pendingPrompt = prompt;
+    document.getElementById('webSigninTitle').textContent = title;
+    setStatus('');
+    setBusy(false);
+    card().hidden = false;
+    document.body.classList.add('signin-open');
+    loadGis().catch(function () { setStatus('Tidak dapat memuatkan log masuk Google. Semak internet dan muat semula.'); });
+  }
+  function hideCard() { card().hidden = true; document.body.classList.remove('signin-open'); }
+
+  function signIn() {
+    setBusy(true);
+    setStatus('');
+    loadGis().then(function () {
+      var opts = { prompt: pendingPrompt };
+      var hint = localStorage.getItem(HINT);
+      if (hint && pendingPrompt !== 'select_account') opts.login_hint = hint;
+      tokenClient.requestAccessToken(opts);
+    }).catch(function () { setBusy(false); setStatus('Tidak dapat memuatkan log masuk Google. Semak internet dan muat semula.'); });
+  }
+
+  /** Resolves with a valid token, asking the person to sign in if needed. */
+  function getToken(reason) {
+    var t = saved();
+    if (t) return Promise.resolve(t.token);
+    return new Promise(function (resolve) {
+      waiters.push(resolve);
+      if (card().hidden) {
+        var hadHint = !!localStorage.getItem(HINT);
+        showCard(reason || (hadHint ? 'Sesi tamat. Sila log masuk semula.' : 'Log masuk dengan akaun Google anda'),
+          hadHint ? '' : 'select_account');
+      }
+    });
+  }
+
+  function switchAccount() {
+    var t = saved();
+    clearToken();
+    try { localStorage.removeItem(HINT); } catch (e) {}
+    if (t && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(t.token, function () {});
+    location.reload();
+  }
+
+  // ---------------------------------------------------------------------------
+  // API bridge used by Scripts.html (callApi) through window.TUY_WEB_API
+  // ---------------------------------------------------------------------------
+  function post(action, payload, token) {
+    return fetch(CFG.coreUrl, {
+      method: 'POST',
+      // text/plain keeps this a "simple" request, so there is no CORS preflight.
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, payload: payload || {}, token: token }),
+      redirect: 'follow'
+    }).then(function (r) { return r.text(); }).then(function (text) {
+      try { return JSON.parse(text); }
+      catch (e) { return { ok: false, error: { code: 'SERVER_ERROR', message: 'Ralat pelayan. Sila cuba lagi. (Server error.)' } }; }
+    }, function () {
+      return { ok: false, error: { code: 'NETWORK', message: 'Tidak dapat menghubungi pelayan. Semak internet dan cuba lagi.' } };
+    });
+  }
+
+  window.TUY_WEB_API = function (action, payload) {
+    return getToken().then(function (token) {
+      return post(action, payload, token).then(function (res) {
+        if (res && !res.ok && res.error && res.error.code === 'UNAUTHENTICATED') {
+          clearToken();
+          return getToken('Sesi tamat. Sila log masuk semula.').then(function (t2) { return post(action, payload, t2); });
+        }
+        if (res && !res.ok && res.error && res.error.code === 'NOT_AUTHORISED') {
+          var b = document.getElementById('webSwitchDenied');
+          if (b) b.hidden = false;
+        }
+        if (res && res.ok && action === 'bootstrap' && res.data && res.data.user) {
+          try { localStorage.setItem(HINT, res.data.user.email); } catch (e) {}
+          var sw = document.getElementById('webSwitch');
+          if (sw) sw.hidden = false;
+        }
+        return res;
+      });
+    });
+  };
+
+  // Hold the portal's boot() until a token exists (first visit shows the card).
+  window.TUY_GATE = function (boot) {
+    document.getElementById('webSigninBtn').addEventListener('click', signIn);
+    document.querySelectorAll('[data-switch-account]').forEach(function (b) { b.addEventListener('click', switchAccount); });
+    if (saved()) { boot(); return; }
+    if (window.UI && UI.hydrateIcons) UI.hydrateIcons();
+    document.getElementById('screen-loading').hidden = true;
+    getToken().then(function () { document.getElementById('screen-loading').hidden = false; boot(); });
+  };
+})();
+</script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <img class="brand-logo" src="assets/mark.png" alt="">
+      <div class="brand-text">
+        <div class="brand-title" id="brandTitle">TUY Child Safety &amp; Health</div>
+        <div class="brand-sub">Taska Ummu Yasir</div>
+      </div>
+      <div class="user-chip" id="userChip" hidden>
+        <div class="avatar" id="userAvatar"></div>
+        <div class="user-meta">
+          <div class="user-name" id="userName"></div>
+          <div class="user-role" id="userRole"></div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm web-switch" id="webSwitch" data-switch-account hidden>Tukar akaun</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="webSignin" class="state" hidden>
+      <img class="signin-logo" src="assets/logo.png" alt="Taska Ummu Yasir">
+      <h2 id="webSigninTitle">Log masuk dengan akaun Google anda</h2>
+      <p>Gunakan e-mel Google yang didaftarkan oleh pentadbir TUY.<br><small>Sign in with the Google account registered by the TUY administrator.</small></p>
+      <p><button type="button" class="btn btn-primary g-btn" id="webSigninBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#fff" opacity=".85" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#fff" opacity=".7" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#fff" opacity=".55" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Log masuk dengan Google</button></p>
+      <p id="webSigninMsg" role="alert"></p>
+    </section>
+    
+    <section id="screen-loading" class="state" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Menyemak akaun anda…<br><small>Checking your account…</small></p>
+    </section>
+
+    <section id="screen-denied" class="state" hidden>
+      <div class="badge-ico warn-ico" data-icon="lock"></div>
+      <h2>Akses tidak dibenarkan</h2>
+      <p>Akaun Google ini belum didaftarkan dalam sistem TUY, atau telah dinyahaktifkan.</p>
+      <p><small>This Google account is not registered or is inactive.</small></p>
+      <dl class="kv"><dt>Akaun</dt><dd id="deniedEmail" class="mono"></dd></dl>
+      <p>Sila hubungi pihak pengurusan TUY untuk mendaftarkan e-mel di atas.</p>
+      <button type="button" class="btn btn-primary" id="webSwitchDenied" data-switch-account hidden>Log masuk dengan akaun lain</button>
+    </section>
+
+    <section id="screen-error" class="state" hidden>
+      <div class="badge-ico err-ico" data-icon="alert"></div>
+      <h2>Ralat</h2>
+      <p id="errorText"></p>
+      <button class="btn btn-ghost" type="button" onclick="location.reload()">Cuba semula</button>
+    </section>
+
+    <!-- Teacher reporting portal. Options are filled in from SETTINGS at runtime. -->
+<section id="screen-form" hidden>
+  <button type="button" class="link-back back-to-mgmt" hidden>← Portal pengurusan</button>
+  <div class="hero">
+    <h1>TUY CHILD SAFETY &amp; HEALTH REPORTING</h1>
+    <p>Laporan Kecederaan dan Masalah Kesihatan Kanak-Kanak</p>
+  </div>
+
+  <div class="notice notice-info" id="stageNotice" hidden>
+    <span data-icon="info"></span>
+    <span>Peringkat 1: borang boleh diisi dan disemak, tetapi penghantaran akan diaktifkan pada Peringkat 2.</span>
+  </div>
+
+  <form id="reportForm" novalidate autocomplete="off">
+    <!-- A. Report information -->
+    <section class="card" aria-labelledby="secA">
+      <div class="card-head"><div class="step">A</div><div><h2 id="secA">Maklumat Laporan</h2><p class="hint">Report information</p></div></div>
+
+      <div class="field" data-field="incidentDate">
+        <label class="label" for="incidentDate">Tarikh kejadian<span class="req">*</span></label>
+        <input class="input" type="date" id="incidentDate" name="incidentDate" required>
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="branchId">
+        <span class="label" id="branchLabel">Cawangan<span class="req">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="branchLabel" id="branchChips"></div>
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="studentId">
+        <label class="label" for="studentSearch">Nama kanak-kanak<span class="req">*</span></label>
+        <div class="combo" id="studentCombo"></div>
+        <div class="help" id="studentHelp">Taip sebahagian nama untuk mencari.</div>
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="category">
+        <span class="label" id="catLabel">Jenis laporan<span class="req">*</span></span>
+        <div class="choices" role="radiogroup" aria-labelledby="catLabel" id="categoryChoices"></div>
+        <div class="error-msg"></div>
+      </div>
+    </section>
+
+    <!-- B. Injury -->
+    <section class="card" id="sectionInjury" aria-labelledby="secB" hidden>
+      <div class="card-head"><div class="step">B</div><div><h2 id="secB">Maklumat Kecederaan</h2><p class="hint">Injury information</p></div></div>
+
+      <div class="field" data-field="injuryOrigin">
+        <span class="label" id="originLabel">Asal kecederaan<span class="req">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="originLabel" data-group="INJURY_ORIGIN" data-name="injuryOrigin"></div>
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="incidentCause">
+        <span class="label" id="causeLabel">Punca kejadian<span class="req">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="causeLabel" data-group="INCIDENT_CAUSE" data-name="incidentCause"></div>
+        <div class="error-msg"></div>
+      </div>
+      <div class="field" data-field="incidentCauseOther" id="causeOtherWrap" hidden>
+        <label class="label" for="incidentCauseOther">Nyatakan punca lain<span class="req">*</span></label>
+        <input class="input" id="incidentCauseOther" name="incidentCauseOther" maxlength="200">
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="bodyParts">
+        <span class="label" id="bodyLabel">Bahagian badan yang cedera<span class="req">*</span></span>
+        <div class="chips" role="group" aria-labelledby="bodyLabel" data-group="BODY_PART" data-name="bodyParts" data-multi="true"></div>
+        <div class="help">Boleh pilih lebih daripada satu.</div>
+        <div class="error-msg"></div>
+      </div>
+      <div class="field" data-field="bodyPartOther" id="bodyOtherWrap" hidden>
+        <label class="label" for="bodyPartOther">Nyatakan bahagian lain<span class="req">*</span></label>
+        <input class="input" id="bodyPartOther" name="bodyPartOther" maxlength="200">
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="severity">
+        <span class="label" id="sevLabel">Tahap keterukan<span class="req">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="sevLabel" data-group="SEVERITY" data-name="severity" data-severity="true"></div>
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="incidentTime">
+        <label class="label" for="incidentTime">Masa kejadian / dikesan<span class="req">*</span></label>
+        <input class="input" type="time" id="incidentTime" name="incidentTime">
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="injuryDescription">
+        <label class="label" for="injuryDescription">Penerangan kecederaan<span class="req">*</span></label>
+        <textarea class="textarea" id="injuryDescription" name="injuryDescription" maxlength="2000" placeholder="Contoh: Lebam kecil di dahi kiri selepas terjatuh semasa bermain."></textarea>
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field" data-field="photos">
+        <span class="label">Gambar bukti kecederaan<span class="req">*</span></span>
+        <label class="photo-drop" for="photoInput">
+          <strong>Ambil atau pilih gambar</strong>
+          <span>JPG / PNG · maksimum 3 gambar · dimampatkan secara automatik</span>
+        </label>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png" multiple class="sr-only">
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="help">Gambar disimpan secara peribadi dan hanya boleh dilihat oleh pihak pengurusan.</div>
+        <div class="error-msg"></div>
+      </div>
+    </section>
+
+    <!-- C. Health -->
+    <section class="card" id="sectionHealth" aria-labelledby="secC" hidden>
+      <div class="card-head"><div class="step">C</div><div><h2 id="secC">Maklumat Kesihatan</h2><p class="hint">Health information</p></div></div>
+
+      <div class="field" data-field="healthProblem">
+        <label class="label" for="healthProblem">Masalah kesihatan<span class="req">*</span></label>
+        <textarea class="textarea" id="healthProblem" name="healthProblem" maxlength="2000" placeholder="Contoh: Demam, suhu 38.2°C."></textarea>
+        <div class="error-msg"></div>
+      </div>
+      <div class="field" data-field="symptoms">
+        <label class="label" for="symptoms">Simptom yang diperhatikan<span class="req">*</span></label>
+        <textarea class="textarea" id="symptoms" name="symptoms" maxlength="2000" placeholder="Contoh: Lesu, tidak mahu makan, batuk."></textarea>
+        <div class="error-msg"></div>
+      </div>
+      <div class="field" data-field="symptomTime">
+        <label class="label" for="symptomTime">Masa simptom dikesan<span class="req">*</span></label>
+        <input class="input" type="time" id="symptomTime" name="symptomTime">
+        <div class="error-msg"></div>
+      </div>
+    </section>
+
+    <!-- D. Action taken -->
+    <section class="card" id="sectionAction" aria-labelledby="secD" hidden>
+      <div class="card-head"><div class="step">D</div><div><h2 id="secD">Tindakan Diambil</h2><p class="hint">Action taken</p></div></div>
+
+      <div class="field" data-field="actionTaken">
+        <label class="label" for="actionTaken">Tindakan yang diambil<span class="req">*</span></label>
+        <textarea class="textarea" id="actionTaken" name="actionTaken" maxlength="2000" placeholder="Contoh: Dituam dengan ais, dipantau selama 30 minit."></textarea>
+        <div class="error-msg"></div>
+      </div>
+      <div class="row-2">
+        <div class="field" data-field="actionTime">
+          <label class="label" for="actionTime">Masa tindakan<span class="req">*</span></label>
+          <input class="input" type="time" id="actionTime" name="actionTime">
+          <div class="error-msg"></div>
+        </div>
+        <div class="field" data-field="educatorName">
+          <label class="label" for="educatorName">Pendidik bertanggungjawab<span class="req">*</span></label>
+          <input class="input" id="educatorName" name="educatorName" maxlength="120">
+          <div class="error-msg"></div>
+        </div>
+      </div>
+      <p class="help">Makluman kepada ibu bapa dibuat oleh Penyelia cawangan selepas laporan disemak.</p>
+    </section>
+
+    <!-- E. Reporter -->
+    <section class="card" id="sectionReporter" aria-labelledby="secE" hidden>
+      <div class="card-head"><div class="step">E</div><div><h2 id="secE">Maklumat Pelapor</h2><p class="hint">Reporter information</p></div></div>
+      <div class="field" data-field="reporterName">
+        <label class="label" for="reporterName">Nama pelapor<span class="req">*</span></label>
+        <input class="input" id="reporterName" name="reporterName" maxlength="120" autocomplete="off">
+        <div class="error-msg"></div>
+      </div>
+      <div class="field" id="reporterEmailField">
+        <label class="label" for="reporterEmail">Akaun Google (direkod secara automatik)</label>
+        <input class="input mono" id="reporterEmail" readonly tabindex="-1">
+      </div>
+    </section>
+  </form>
+
+  <div class="submit-bar" id="submitBar" hidden>
+    <div class="inner">
+      <button class="btn btn-primary btn-block" id="submitBtn" type="submit" form="reportForm">
+        <span data-icon="send"></span><span class="label-text">Hantar laporan</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="screen-success" class="state" hidden>
+  <div class="badge-ico ok-ico" data-icon="check"></div>
+  <h2>Alhamdulillah, laporan berjaya dihantar.</h2>
+  <p>Report submitted successfully.</p>
+  <dl class="kv">
+    <dt>ID Laporan</dt><dd id="successId" class="mono"></dd>
+    <dt>Dihantar</dt><dd id="successTime"></dd>
+  </dl>
+  <button class="btn btn-primary btn-block" type="button" id="newReportBtn">Buat laporan baharu</button>
+  <button type="button" class="link-back back-to-mgmt" hidden style="margin-top:12px">← Portal pengurusan</button>
+</section>
+
+    <!-- Management portal. All data comes from management-only API actions; the
+     server refuses them for teachers, so hiding this markup is not the protection. -->
+<section id="screen-management" hidden>
+  <nav class="mnav" aria-label="Menu pengurusan">
+    <button type="button" class="mnav-btn" data-view="home" aria-current="page">Utama</button>
+    <button type="button" class="mnav-btn" data-view="records">Rekod</button>
+    <button type="button" class="mnav-btn" data-view="student">Sejarah murid</button>
+    <button type="button" class="mnav-btn" data-view="analytics">Analitik</button>
+    <button type="button" class="mnav-btn" data-view="reports">Laporan bulanan</button>
+    <button type="button" class="mnav-btn" data-view="form">Borang laporan</button>
+    <button type="button" class="mnav-btn" data-view="admin" id="navAdmin" hidden>Tetapan</button>
+  </nav>
+
+  <!-- PAGE 1: Homepage -->
+  <div class="mview" id="view-home">
+    <div class="hero">
+      <h1>TUY CHILD SAFETY &amp; HEALTH MONITORING</h1>
+      <p>Pilih cawangan untuk melihat papan pemuka · <span id="homeToday"></span></p>
+    </div>
+    <div class="branch-grid" id="branchCards"></div>
+
+    <section class="card panel" style="margin-top:14px">
+      <h2 class="panel-title">Ranking kanak-kanak: paling banyak kecederaan</h2>
+      <p class="panel-sub">Bilangan laporan kecederaan mengikut tarikh kejadian. Untuk pemantauan sahaja, bukan kesimpulan kecuaian. Kanak-kanak yang lebih aktif atau lebih lama di taska mungkin lebih kerap tercedera.</p>
+      <div class="preset-row" id="rankTabs" style="margin-bottom:10px">
+        <button type="button" class="chip chip-sm" data-rank="week" aria-checked="true">Mingguan (7 hari)</button>
+        <button type="button" class="chip chip-sm" data-rank="month" aria-checked="false">Bulanan (30 hari)</button>
+        <button type="button" class="chip chip-sm" data-rank="half" aria-checked="false">6 bulan</button>
+      </div>
+      <div id="rankList"></div>
+    </section>
+  </div>
+
+  <!-- PAGE 2/3: Branch or all-branches dashboard -->
+  <div class="mview" id="view-dash" hidden>
+    <div class="view-head">
+      <button type="button" class="link-back" data-back="home">← Utama</button>
+      <h1 id="dashTitle"></h1>
+    </div>
+    <div class="filters" id="dashFilters">
+      <label>Dari <input type="date" class="input input-sm" id="dfFrom"></label>
+      <label>Hingga <input type="date" class="input input-sm" id="dfTo"></label>
+      <label>Jenis <select class="select input-sm" id="dfCategory"></select></label>
+      <label>Keterukan <select class="select input-sm" id="dfSeverity"></select></label>
+      <label>Status <select class="select input-sm" id="dfStatus"></select></label>
+      <div class="preset-row">
+        <button type="button" class="chip chip-sm" data-preset="month">Bulan ini</button>
+        <button type="button" class="chip chip-sm" data-preset="30">30 hari</button>
+        <button type="button" class="chip chip-sm" data-preset="year">Tahun ini</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="dashStats"></div>
+
+    <div class="panel-grid">
+      <section class="card panel panel-wide" id="panelRepeated" hidden>
+        <h2 class="panel-title">Kecederaan berulang</h2>
+        <p class="panel-sub" id="repeatedRule"></p>
+        <div id="dashRepeated"></div>
+      </section>
+      <section class="card panel panel-wide">
+        <h2 class="panel-title">Perlu perhatian</h2>
+        <p class="panel-sub">Perlu tindakan, serius belum disemak, atau tindakan susulan terbuka</p>
+        <div id="dashAttention"></div>
+      </section>
+      <section class="card panel panel-wide">
+        <h2 class="panel-title">Trend bulanan</h2>
+        <p class="panel-sub">Laporan mengikut bulan kejadian (12 bulan)</p>
+        <div id="chartTrend"></div>
+      </section>
+      <section class="card panel">
+        <h2 class="panel-title">Jenis laporan</h2>
+        <div id="chartCategory"></div>
+      </section>
+      <section class="card panel">
+        <h2 class="panel-title">Tahap keterukan (kecederaan)</h2>
+        <div id="chartSeverity"></div>
+      </section>
+      <section class="card panel" id="panelOrigin">
+        <h2 class="panel-title">Asal kecederaan</h2>
+        <div id="chartOrigin"></div>
+      </section>
+      <section class="card panel panel-wide" id="panelCompare" hidden>
+        <h2 class="panel-title">Perbandingan cawangan</h2>
+        <p class="panel-sub">Bilangan laporan dalam tempoh dipilih. Kadar per 100 kanak-kanak dipaparkan jika enrolmen diisi dalam BRANCHES. Bilangan sahaja tidak menunjukkan cawangan mana yang tidak selamat.</p>
+        <div id="chartCompare"></div>
+      </section>
+      <section class="card panel panel-wide">
+        <h2 class="panel-title">Laporan terkini</h2>
+        <div id="dashRecent"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 4: Incident records -->
+  <div class="mview" id="view-records" hidden>
+    <div class="view-head"><h1>Rekod Insiden</h1></div>
+    <div class="filters">
+      <label class="grow">Cari nama / ID laporan <input type="search" class="input input-sm" id="rfQ" placeholder="cth. Aisy atau JH1-20261130-001"></label>
+      <label>Cawangan <select class="select input-sm" id="rfBranch"></select></label>
+      <label>Dari <input type="date" class="input input-sm" id="rfFrom"></label>
+      <label>Hingga <input type="date" class="input input-sm" id="rfTo"></label>
+      <label>Jenis <select class="select input-sm" id="rfCategory"></select></label>
+      <label>Keterukan <select class="select input-sm" id="rfSeverity"></select></label>
+      <label>Status <select class="select input-sm" id="rfStatus"></select></label>
+      <label>Susulan <select class="select input-sm" id="rfFollowUp"></select></label>
+      <button type="button" class="btn btn-ghost btn-sm" id="rfReset">Set semula</button>
+    </div>
+    <div class="table-meta"><span id="rfCount"></span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-sm" id="rfExport">Eksport Excel</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="rfSort">Tarikh: terbaru dahulu ↓</button>
+      </span></div>
+    <div class="table-wrap">
+      <table class="dtable" id="recordsTable">
+        <thead><tr>
+          <th>ID Laporan</th><th>Tarikh</th><th>Cawangan</th><th>Kanak-kanak</th><th>Jenis</th>
+          <th>Punca</th><th>Keterukan</th><th>Pelapor</th><th>Status</th><th><span class="sr-only">Tindakan</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager" id="rfPager"></div>
+  </div>
+
+  <!-- PAGE 6: Student incident history -->
+  <div class="mview" id="view-student" hidden>
+    <div class="view-head"><h1>Sejarah Insiden Kanak-kanak</h1></div>
+    <div class="filters">
+      <label class="grow">Cari nama kanak-kanak (min. 2 huruf)
+        <input type="search" class="input input-sm" id="shQ" placeholder="cth. Aisy" autocomplete="off"></label>
+    </div>
+    <ul class="mini-list card" id="shResults" hidden></ul>
+    <div id="shBody" hidden>
+      <div class="view-head" style="margin-top:6px"><h1 id="shName"></h1><div class="badges" id="shBadges"></div></div>
+      <div class="notice notice-warn" id="shRepeat" hidden></div>
+      <div class="stat-grid" id="shStats"></div>
+      <section class="card panel">
+        <h2 class="panel-title">Garis masa</h2>
+        <p class="panel-sub">Mengikut tarikh kejadian, yang terawal dahulu. ● ditanda = sebahagian daripada kejadian berulang.</p>
+        <ol class="timeline" id="shTimeline"></ol>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 7: Analytics -->
+  <div class="mview" id="view-analytics" hidden>
+    <div class="view-head"><h1>Analitik</h1></div>
+    <div class="filters">
+      <label>Cawangan <select class="select input-sm" id="anBranch"></select></label>
+      <label>Dari <input type="date" class="input input-sm" id="anFrom"></label>
+      <label>Hingga <input type="date" class="input input-sm" id="anTo"></label>
+    </div>
+    <div class="notice notice-info">Bilangan laporan sahaja tidak membuktikan sesuatu cawangan atau pendidik tidak selamat. Cawangan yang melapor dengan teliti mungkin mempunyai lebih banyak laporan. Bandingkan dengan enrolmen dan konteks sebelum membuat kesimpulan.</div>
+    <div class="stat-grid" id="anTotals"></div>
+    <div class="panel-grid">
+      <section class="card panel panel-wide"><h2 class="panel-title">1 · 10 Perbandingan cawangan</h2><p class="panel-sub">Kadar per 100 kanak-kanak memerlukan Enrolmen dalam sheet BRANCHES.</p><div class="table-wrap"><table class="dtable" id="anBranchTable"></table></div></section>
+      <section class="card panel panel-wide"><h2 class="panel-title">2 · Mengikut bulan</h2><div id="anMonth"></div></section>
+      <section class="card panel"><h2 class="panel-title">3 · Jenis laporan</h2><div id="anCategory"></div><h3 class="panel-title" style="margin-top:14px">Asal kecederaan</h3><div id="anOrigin"></div></section>
+      <section class="card panel"><h2 class="panel-title">4 · Bahagian badan</h2><div id="anBody"></div></section>
+      <section class="card panel"><h2 class="panel-title">5 · Keterukan</h2><div id="anSeverity"></div></section>
+      <section class="card panel"><h2 class="panel-title">6 · Punca</h2><div id="anCause"></div></section>
+      <section class="card panel"><h2 class="panel-title">7 · Masa dalam hari</h2><div id="anTime"></div></section>
+      <section class="card panel"><h2 class="panel-title">8 · Kecederaan berulang (2+ dalam tempoh)</h2><div id="anRepeated"></div></section>
+      <section class="card panel panel-wide"><h2 class="panel-title">9 · Laporan mengikut pendidik bertanggungjawab</h2><p class="panel-sub">Nama ditaip oleh guru; ejaan berbeza dikira berasingan. Bilangan bergantung pada jumlah kanak-kanak dan masa bertugas.</p><div class="table-wrap"><table class="dtable" id="anEduTable"></table></div></section>
+    </div>
+  </div>
+
+  <!-- PAGE 8: Monthly report generator -->
+  <div class="mview" id="view-reports" hidden>
+    <div class="view-head"><h1>Laporan Bulanan</h1></div>
+    <section class="card panel" style="max-width:640px">
+      <div class="row-2">
+        <div class="field" data-field="month"><label class="label" for="rpMonth">Bulan</label><input type="month" class="input input-sm" id="rpMonth"><div class="error-msg"></div></div>
+        <div class="field"><label class="label" for="rpBranch">Cawangan</label><select class="select input-sm" id="rpBranch"></select></div>
+      </div>
+      <p class="panel-sub">Laporan PDF mengandungi ringkasan eksekutif, jumlah, pecahan jenis dan keterukan, perbandingan cawangan, butiran insiden serius, tindakan susulan belum selesai dan trend 6 bulan. Salinan disimpan secara peribadi dalam folder "03 - MONTHLY REPORTS".</p>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary btn-sm" id="btnPdf">Jana PDF</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnXlsx">Muat turun Excel</button>
+      </div>
+      <div id="rpResult"></div>
+    </section>
+    <div class="notice notice-warn" style="max-width:640px;margin-top:14px">Fail ini mengandungi nama dan maklumat kanak-kanak. Simpan dengan selamat dan jangan kongsi di luar pengurusan TUY.</div>
+  </div>
+
+  <!-- Super Admin: users and branch PINs. The server refuses these actions for every other role. -->
+  <div class="mview" id="view-admin" hidden>
+    <div class="view-head"><h1>Tetapan Super Admin</h1></div>
+    <div class="admin-grid">
+      <section class="card panel">
+        <div class="admin-head">
+          <div>
+            <h2 class="panel-title">Pengguna portal</h2>
+            <p class="panel-sub">Orang yang boleh log masuk ke portal dengan e-mel Google. Guru yang hanya guna borang PIN tidak perlu didaftarkan di sini.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="adNewUser">+ Tambah pengguna</button>
+        </div>
+        <form id="adUserForm" class="admin-form" novalidate hidden>
+          <h3 class="admin-form-title" id="adFormTitle">Tambah pengguna</h3>
+          <div class="row-2">
+            <div class="field" data-field="email"><label class="label" for="adEmail">E-mel Google</label><input class="input input-sm" id="adEmail" type="email" maxlength="200" autocomplete="off" placeholder="nama@gmail.com"><div class="error-msg"></div></div>
+            <div class="field" data-field="name"><label class="label" for="adName">Nama</label><input class="input input-sm" id="adName" maxlength="120" autocomplete="off"><div class="error-msg"></div></div>
+          </div>
+          <div class="field" data-field="role"><span class="label">Peranan</span><div class="chips" id="adRole" role="radiogroup"></div><div class="help" id="adRoleHelp"></div><div class="error-msg"></div></div>
+          <div class="field" data-field="branchIds" id="adBranchField"><span class="label">Cawangan</span><div class="chips" id="adBranches"></div><div class="error-msg"></div></div>
+          <div class="field" data-field="status" id="adStatusField"><span class="label">Status</span><div class="chips" id="adStatus" role="radiogroup"></div><div class="error-msg"></div></div>
+          <div class="action-row">
+            <button type="submit" class="btn btn-primary btn-sm" id="adSave">Simpan</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="adCancel">Batal</button>
+            <button type="button" class="btn btn-warn btn-sm admin-remove" id="adRemove" hidden>Buang pengguna</button>
+          </div>
+        </form>
+        <div class="table-wrap"><table class="dtable" id="adUsers">
+          <thead><tr><th>E-mel</th><th>Nama</th><th>Peranan</th><th>Cawangan</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+
+      <section class="card panel">
+        <h2 class="panel-title">PIN borang guru</h2>
+        <p class="panel-sub">Guru memasukkan PIN cawangan sekali pada telefon atau tablet, dan peranti itu diingat selama 30 hari.</p>
+        <div class="notice notice-warn">PIN baharu berkuat kuasa serta-merta. Semua peranti cawangan itu perlu memasukkan PIN baharu. Kongsi PIN dengan guru cawangan itu sahaja.</div>
+        <div id="adPins"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 5: Incident details -->
+  <div class="mview" id="view-detail" hidden>
+    <div class="view-head">
+      <button type="button" class="link-back" id="detailBack">← Kembali</button>
+      <h1 id="detailTitle"></h1>
+      <div id="detailBadges" class="badges"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-main" id="detailBody"></div>
+      <aside class="detail-side">
+        <section class="card panel">
+          <h2 class="panel-title">Semakan pengurusan</h2>
+          <div class="kv-list" id="detailMgmt"></div>
+          <div class="field" data-field="remark">
+            <label class="label" for="mRemark">Catatan pengurusan</label>
+            <textarea class="textarea" id="mRemark" maxlength="2000" placeholder="Catatan ditambah dengan nama dan masa. Catatan lama tidak dipadam."></textarea>
+            <div class="error-msg"></div>
+          </div>
+          <div class="action-row" id="statusActions"></div>
+          <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnAddRemark">Tambah catatan sahaja</button>
+        </section>
+        <section class="card panel">
+          <h2 class="panel-title">Tindakan susulan</h2>
+          <ol class="timeline" id="detailFollowUps"></ol>
+          <form id="followUpForm" novalidate>
+            <div class="row-2">
+              <div class="field" data-field="actionDate"><label class="label" for="fuDate">Tarikh</label><input type="date" class="input input-sm" id="fuDate"><div class="error-msg"></div></div>
+              <div class="field" data-field="status"><label class="label" for="fuStatus">Status susulan</label><select class="select input-sm" id="fuStatus"></select><div class="error-msg"></div></div>
+            </div>
+            <div class="field" data-field="actionBy"><label class="label" for="fuBy">Dibuat oleh</label><input class="input input-sm" id="fuBy" maxlength="120"><div class="error-msg"></div></div>
+            <div class="field" data-field="description"><label class="label" for="fuDesc">Tindakan yang diambil</label><textarea class="textarea" id="fuDesc" maxlength="2000"></textarea><div class="error-msg"></div></div>
+            <div class="field" data-field="remarks"><label class="label" for="fuRemarks">Catatan (pilihan)</label><input class="input input-sm" id="fuRemarks" maxlength="2000"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-sm" id="btnFollowUp">Simpan tindakan susulan</button>
+          </form>
+        </section>
+        <section class="card panel" id="deletePanel" hidden>
+          <h2 class="panel-title">Padam laporan</h2>
+          <p class="panel-sub">Untuk laporan yang tersilap dibuat sahaja. Laporan disembunyikan dari semua senarai dan statistik, tetapi tidak dihapuskan; Super Admin boleh memulihkannya.</p>
+          <div class="field" data-field="reason"><label class="label" for="delReason">Sebab dipadam</label>
+            <input class="input input-sm" id="delReason" maxlength="500" placeholder="cth. Laporan berganda, salah pilih kanak-kanak"><div class="error-msg"></div></div>
+          <button type="button" class="btn btn-warn btn-block btn-sm" id="btnDelete">Padam laporan</button>
+        </section>
+        <section class="card panel" id="correctPanel">
+          <h2 class="panel-title">Betulkan maklumat</h2>
+          <p class="panel-sub">Nilai asal disimpan dalam sejarah audit. Kanak-kanak, cawangan dan gambar tidak boleh diubah.</p>
+          <form id="correctForm" novalidate>
+            <div class="field"><label class="label" for="cfField">Ruangan</label><select class="select input-sm" id="cfField"></select></div>
+            <div class="field" data-field="value"><label class="label" for="cfValue">Nilai baharu</label><div id="cfValueHost"></div><div class="error-msg"></div></div>
+            <div class="field" data-field="reason"><label class="label" for="cfReason">Sebab pembetulan</label><input class="input input-sm" id="cfReason" maxlength="500"><div class="error-msg"></div></div>
+            <button type="submit" class="btn btn-ghost btn-block btn-sm" id="btnCorrect">Simpan pembetulan</button>
+          </form>
+        </section>
+        <section class="card panel">
+          <h2 class="panel-title">Sejarah audit</h2>
+          <ol class="timeline" id="detailHistory"></ol>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+    <!-- Branch supervisor (PENYELIA) screens. Data comes from supervisor-only API
+     actions, which the server limits to the supervisor's own branches. -->
+<section id="screen-supervisor" hidden>
+  <div class="hero">
+    <h1>Semakan Penyelia</h1>
+    <p id="supBranches"></p>
+  </div>
+  <nav class="mnav" aria-label="Senarai penyelia">
+    <button type="button" class="mnav-btn" data-sup="PENDING" aria-current="page">Perlu semakan <span class="badge b-neutral" id="supCountPENDING">0</span></button>
+    <button type="button" class="mnav-btn" data-sup="CHECKED">Perlu maklum ibu bapa <span class="badge b-neutral" id="supCountCHECKED">0</span></button>
+    <button type="button" class="mnav-btn" data-sup="PARENT_INFORMED">Selesai (30 hari) <span class="badge b-neutral" id="supCountPARENT_INFORMED">0</span></button>
+    <button type="button" class="mnav-btn" data-sup="form">Borang laporan</button>
+  </nav>
+
+  <div id="supListView">
+    <div class="card panel"><div id="supList"></div></div>
+  </div>
+
+  <div id="supDetailView" hidden>
+    <div class="view-head">
+      <button type="button" class="link-back" id="supBack">← Kembali</button>
+      <h1 id="supTitle"></h1>
+      <div class="badges" id="supBadges"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-main" id="supBody"></div>
+      <aside class="detail-side">
+        <section class="card panel">
+          <h2 class="panel-title">1. Semakan laporan</h2>
+          <div id="supCheckInfo" class="kv-list"></div>
+          <div class="field" data-field="remark">
+            <label class="label" for="supRemark">Catatan penyelia (pilihan)</label>
+            <textarea class="textarea" id="supRemark" maxlength="2000" placeholder="Contoh: Telah bertanya kepada pendidik, maklumat lengkap."></textarea>
+          </div>
+          <button type="button" class="btn btn-blue btn-block btn-sm" id="supCheckBtn">Tanda telah disemak</button>
+        </section>
+
+        <section class="card panel">
+          <h2 class="panel-title">2. Mesej kepada ibu bapa</h2>
+          <p class="panel-sub">Dijana daripada laporan guru. Semak dan ubah jika perlu, kemudian salin ke WhatsApp ibu bapa.</p>
+          <div class="field" data-field="message">
+            <textarea class="textarea" id="supMessage" style="min-height:260px" maxlength="4000"></textarea>
+            <div class="error-msg"></div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary btn-sm" id="supCopy">Salin mesej</button>
+            <a class="btn btn-ghost btn-sm" id="supWhatsApp" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
+          </div>
+          <button type="button" class="link-back" id="supRegen">↻ Jana semula daripada laporan</button>
+        </section>
+
+        <section class="card panel">
+          <h2 class="panel-title">3. Bukti makluman kepada ibu bapa</h2>
+          <div id="supInformedInfo" class="kv-list"></div>
+          <div id="supEvidence" class="photo-strip" style="margin-bottom:10px"></div>
+          <div class="row-2">
+            <div class="field" data-field="date"><label class="label" for="supDate">Tarikh dimaklumkan</label><input type="date" class="input input-sm" id="supDate"><div class="error-msg"></div></div>
+            <div class="field" data-field="time"><label class="label" for="supTime">Masa dimaklumkan</label><input type="time" class="input input-sm" id="supTime"><div class="error-msg"></div></div>
+          </div>
+          <div class="field" data-field="screenshots">
+            <span class="label">Screenshot perbualan (maksimum 3)</span>
+            <label class="photo-drop" for="supShotInput"><strong>Pilih screenshot</strong><span>JPG / PNG dari galeri telefon</span></label>
+            <input type="file" id="supShotInput" accept="image/jpeg,image/png" multiple class="sr-only">
+            <div class="photo-grid" id="supShotGrid"></div>
+            <div class="error-msg"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block btn-sm" id="supInformBtn">Simpan: ibu bapa telah dimaklumkan</button>
+        </section>
+
+        <section class="card panel">
+          <h2 class="panel-title">Padam laporan</h2>
+          <p class="panel-sub">Hanya untuk laporan yang tersilap dibuat (contoh: berganda, salah kanak-kanak). Laporan tidak hilang: Super Admin boleh melihat dan memulihkannya.</p>
+          <div class="field" data-field="reason"><label class="label" for="supDelReason">Sebab dipadam</label>
+            <input class="input input-sm" id="supDelReason" maxlength="500"><div class="error-msg"></div></div>
+          <button type="button" class="btn btn-warn btn-block btn-sm" id="supDeleteBtn">Padam laporan</button>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
+
+  <script>
+/* Components.html — small reusable UI helpers. No frameworks.
+ * Rule: user-supplied text is only ever inserted with textContent or esc(). */
+
+var UI = (function () {
+  'use strict';
+
+  var ICONS = {
+    shield: '<path d="M12 3l7 3v6c0 4.4-3 8.3-7 9-4-0.7-7-4.6-7-9V6l7-3z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    alert: '<path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17h.01"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/>',
+    send: '<path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/>',
+    bandage: '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M10.5 11.5h.01M13.5 12.5h.01M12 10h.01M12 14h.01"/>',
+    thermo: '<path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/><path d="M12 9v6"/>',
+    both: '<path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>'
+  };
+
+  function icon(name, size) {
+    var s = size || 20;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+
+  function hydrateIcons(root) {
+    (root || document).querySelectorAll('[data-icon]').forEach(function (n) {
+      if (!n.dataset.iconDone) { n.innerHTML = icon(n.dataset.icon, n.classList.contains('badge-ico') ? 30 : 20); n.dataset.iconDone = '1'; }
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  var toastTimer;
+  function toast(msg, isError) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' err' : '');
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 4500);
+  }
+
+  /**
+   * Chip group (radio or multi-select).
+   * @param {HTMLElement} host element with data-name, optional data-multi / data-severity
+   * @param {{code:string,label:string}[]} options
+   * @param {function} onChange
+   */
+  function ChipGroup(host, options, onChange) {
+    var multi = host.dataset.multi === 'true';
+    var selected = [];
+    host.innerHTML = '';
+    options.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (host.dataset.severity ? ' sev-' + o.code : '');
+      b.setAttribute('role', multi ? 'checkbox' : 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.dataset.code = o.code;
+      if (host.dataset.severity) { var d = document.createElement('span'); d.className = 'dot'; b.appendChild(d); }
+      b.appendChild(document.createTextNode(o.label));
+      b.addEventListener('click', function () { toggle(o.code); });
+      host.appendChild(b);
+    });
+    function render() {
+      host.querySelectorAll('.chip').forEach(function (b) {
+        b.setAttribute('aria-checked', selected.indexOf(b.dataset.code) !== -1 ? 'true' : 'false');
+      });
+    }
+    function toggle(code) {
+      if (multi) {
+        var i = selected.indexOf(code);
+        if (i === -1) selected.push(code); else selected.splice(i, 1);
+      } else {
+        selected = [code];
+      }
+      render();
+      if (onChange) onChange(api.value());
+    }
+    var api = {
+      value: function () { return multi ? selected.slice() : (selected[0] || ''); },
+      set: function (code) { selected = code ? [code] : []; render(); if (onChange) onChange(api.value()); },
+      reset: function () { selected = []; render(); }
+    };
+    return api;
+  }
+
+  /**
+   * Searchable combobox for long lists (students).
+   * Items: {id, name, cls}. Selection is by id only; typed text is never submitted.
+   */
+  function Combobox(host, opts) {
+    var items = [];
+    var selected = null;
+    var active = -1;
+    var listId = host.id + '-list';
+    host.innerHTML =
+      '<input class="input combo-input" id="studentSearch" type="text" role="combobox" aria-autocomplete="list" ' +
+      'aria-expanded="false" aria-controls="' + listId + '" placeholder="' + esc(opts.placeholder || '') + '" autocomplete="off" spellcheck="false">' +
+      '<button type="button" class="combo-clear" aria-label="Kosongkan" hidden>' + icon('x', 18) + '</button>' +
+      '<ul class="combo-list" id="' + listId + '" role="listbox" hidden></ul>' +
+      '<div class="combo-selected" hidden></div>';
+    var input = host.querySelector('input');
+    var list = host.querySelector('ul');
+    var clearBtn = host.querySelector('.combo-clear');
+    var chosen = host.querySelector('.combo-selected');
+
+    function norm(s) { return String(s).toUpperCase().replace(/[^A-Z0-9 ]/g, ''); }
+
+    function matches() {
+      var q = norm(input.value).trim();
+      if (!q) return items.slice(0, 50);
+      var parts = q.split(/\s+/);
+      return items.filter(function (it) {
+        var n = norm(it.name);
+        return parts.every(function (p) { return n.indexOf(p) !== -1; });
+      }).slice(0, 50);
+    }
+
+    function open() {
+      var m = matches();
+      list.innerHTML = '';
+      if (!m.length) {
+        var e = document.createElement('li');
+        e.className = 'combo-empty';
+        e.textContent = items.length ? 'Tiada nama sepadan.' : (opts.emptyText || 'Tiada senarai.');
+        list.appendChild(e);
+      }
+      m.forEach(function (it, i) {
+        var li = document.createElement('li');
+        li.className = 'combo-opt';
+        li.id = listId + '-' + i;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', i === active ? 'true' : 'false');
+        var n = document.createElement('span'); n.textContent = it.name;
+        var c = document.createElement('span'); c.className = 'cls'; c.textContent = it.cls && it.cls !== '- None -' ? it.cls : '';
+        li.appendChild(n); li.appendChild(c);
+        li.addEventListener('mousedown', function (ev) { ev.preventDefault(); choose(it); });
+        list.appendChild(li);
+      });
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      list._items = m;
+    }
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+
+    function choose(it) {
+      selected = it;
+      input.value = it.name;
+      chosen.textContent = '✓ ' + it.name + (it.cls && it.cls !== '- None -' ? ' · ' + it.cls : '');
+      chosen.hidden = false;
+      clearBtn.hidden = false;
+      close();
+      if (opts.onChange) opts.onChange(it);
+    }
+    function clear() {
+      selected = null; input.value = ''; chosen.hidden = true; clearBtn.hidden = true;
+      if (opts.onChange) opts.onChange(null);
+    }
+
+    input.addEventListener('focus', open);
+    input.addEventListener('input', function () {
+      if (selected && input.value !== selected.name) { selected = null; chosen.hidden = true; if (opts.onChange) opts.onChange(null); }
+      clearBtn.hidden = !input.value;
+      active = -1; open();
+    });
+    input.addEventListener('blur', function () { setTimeout(close, 120); });
+    input.addEventListener('keydown', function (ev) {
+      var m = list._items || [];
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); if (list.hidden) open(); active = Math.min(active + 1, m.length - 1); open(); scroll(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); active = Math.max(active - 1, 0); open(); scroll(); }
+      else if (ev.key === 'Enter') { if (!list.hidden && m[active]) { ev.preventDefault(); choose(m[active]); } }
+      else if (ev.key === 'Escape') { close(); }
+    });
+    function scroll() {
+      var n = list.children[active];
+      if (n) { n.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', n.id); }
+    }
+    clearBtn.addEventListener('click', function () { clear(); input.focus(); });
+
+    return {
+      setItems: function (arr) { items = arr || []; clear(); },
+      setDisabled: function (d, placeholder) { input.disabled = d; if (placeholder) input.placeholder = placeholder; },
+      value: function () { return selected ? selected.id : ''; },
+      selected: function () { return selected; },
+      reset: clear
+    };
+  }
+
+  /**
+   * Resizes and re-encodes an image to JPEG in the browser.
+   * Large phone photos (5–12 MB) typically become 250–700 KB.
+   * @return {Promise<{name, mimeType, dataUrl, bytes, width, height}>}
+   */
+  function compressImage(file, maxSide, quality) {
+    maxSide = maxSide || 1600; quality = quality || 0.82;
+    return new Promise(function (resolve, reject) {
+      if (!/^image\/(jpeg|png)$/.test(file.type)) { reject(new Error('Hanya JPG atau PNG dibenarkan.')); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        var dataUrl = c.toDataURL('image/jpeg', quality);
+        var bytes = Math.round((dataUrl.length - dataUrl.indexOf(',') - 1) * 3 / 4);
+        resolve({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mimeType: 'image/jpeg', dataUrl: dataUrl, bytes: bytes, width: w, height: h });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Gambar tidak dapat dibaca.')); };
+      img.src = url;
+    });
+  }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+
+  /**
+   * Safe element builder. Children may be strings (inserted as text, never HTML),
+   * nodes, arrays, or null. el('td', {class:'x', dataset:{k:'v'}, onclick: fn}, 'text')
+   */
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') n.className = v;
+      else if (k === 'dataset') Object.keys(v).forEach(function (d) { n.dataset[d] = v[d]; });
+      else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (function add(c) {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) c.forEach(add);
+      else n.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+    })(children);
+    return n;
+  }
+
+  /**
+   * Horizontal bar chart (one series). Labels on the axis, value at the bar end,
+   * native tooltip on hover. items: [{label, value, note}]
+   */
+  function hbar(host, items, opts) {
+    opts = opts || {};
+    host.innerHTML = '';
+    var total = items.reduce(function (s, i) { return s + i.value; }, 0);
+    if (!total) { host.appendChild(el('p', { class: 'empty' }, opts.empty || 'Tiada data dalam tempoh ini.')); return; }
+    var max = Math.max.apply(null, items.map(function (i) { return i.value; }));
+    var wrap = el('div', { class: 'viz hbar', role: 'table', 'aria-label': opts.label || '' });
+    items.forEach(function (i) {
+      var pct = max ? (i.value / max) * 100 : 0;
+      var tip = i.label + ': ' + i.value + (i.note ? ' (' + i.note + ')' : '');
+      wrap.appendChild(el('span', { class: 'l', role: 'rowheader', title: i.label }, i.label));
+      var fill = el('div', { class: 'fill', style: 'width:' + pct + '%' + (opts.color ? ';background:' + opts.color : '') });
+      wrap.appendChild(el('div', { class: 'track', title: tip, role: 'presentation' }, i.value ? fill : null));
+      wrap.appendChild(el('span', { class: 'n', role: 'cell' }, [String(i.value), i.note ? el('small', {}, i.note) : null]));
+    });
+    host.appendChild(wrap);
+  }
+
+  /**
+   * Stacked column chart for monthly trend. data: [{month:'2026-11', A: n, B: n}],
+   * series: [{key, label, color}] in fixed order. 2px gap between segments,
+   * rounded top on the last segment, recessive grid, hover tooltip per segment.
+   */
+  function columns(host, data, series, opts) {
+    opts = opts || {};
+    host.innerHTML = '';
+    var totals = data.map(function (d) { return series.reduce(function (s, se) { return s + (d[se.key] || 0); }, 0); });
+    var max = Math.max.apply(null, totals);
+    var legend = el('div', { class: 'legend' }, series.map(function (s) {
+      return el('span', {}, [el('i', { style: 'background:' + s.color }), s.label]);
+    }));
+    host.appendChild(el('div', { class: 'viz cols' }, legend));
+    if (!max) { host.appendChild(el('p', { class: 'empty' }, 'Tiada laporan dalam 12 bulan ini.')); return; }
+
+    var W = 640, H = 200, padL = 28, padB = 22, padT = 8;
+    var plotW = W - padL, plotH = H - padB - padT;
+    var step = plotW / data.length, bw = Math.min(28, step * 0.6);
+    var niceMax = max <= 5 ? max : Math.ceil(max / 5) * 5;
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, a, txt) { var n = document.createElementNS(NS, tag); Object.keys(a).forEach(function (k) { n.setAttribute(k, a[k]); }); if (txt != null) n.textContent = txt; return n; }
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': opts.label || 'Trend bulanan' });
+    [0, niceMax / 2, niceMax].forEach(function (v) {
+      var y = padT + plotH - (v / niceMax) * plotH;
+      svg.appendChild(s('line', { x1: padL, x2: W, y1: y, y2: y, stroke: '#e6ebe9', 'stroke-width': 1 }));
+      svg.appendChild(s('text', { x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#5f6f74', 'font-size': 11 }, Number.isInteger(v) ? v : v.toFixed(1)));
+    });
+    var MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+    data.forEach(function (d, i) {
+      var x = padL + i * step + (step - bw) / 2;
+      var y = padT + plotH;
+      var visible = series.filter(function (se) { return d[se.key]; });
+      visible.forEach(function (se, j) {
+        var h = (d[se.key] / niceMax) * plotH;
+        var gap = j > 0 ? 2 : 0;
+        var top = j === visible.length - 1;
+        y -= h;
+        var attrs = { class: 'seg', x: x, y: y + gap, width: bw, height: Math.max(0, h - gap), fill: se.color };
+        if (top) { attrs.rx = 3; }
+        var r = s('rect', attrs);
+        r.appendChild(s('title', {}, se.label + ' · ' + MON[Number(d.month.slice(5)) - 1] + ' ' + d.month.slice(0, 4) + ': ' + d[se.key]));
+        svg.appendChild(r);
+      });
+      svg.appendChild(s('text', { x: x + bw / 2, y: H - 6, 'text-anchor': 'middle', fill: '#5f6f74', 'font-size': 11 }, MON[Number(d.month.slice(5)) - 1]));
+    });
+    host.firstChild.appendChild(svg);
+  }
+
+  /**
+   * Saves a server-generated file (base64) on the user's device.
+   * Returns a link element as a fallback in case the browser blocks the
+   * automatic download (some in-app browsers do).
+   */
+  function download(file) {
+    var bin = atob(file.data);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([bytes], { type: file.mimeType }));
+    var a = el('a', { href: url, download: file.fileName, class: 'btn btn-ghost btn-sm', target: '_blank', rel: 'noopener' }, 'Simpan: ' + file.fileName);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return el('a', { href: url, download: file.fileName, target: '_blank', rel: 'noopener', class: 'link-back' }, '⬇ ' + file.fileName);
+  }
+
+  return { icon: icon, hydrateIcons: hydrateIcons, esc: esc, $: $, toast: toast, ChipGroup: ChipGroup, Combobox: Combobox, compressImage: compressImage, uuid: uuid, el: el, hbar: hbar, columns: columns, download: download };
+})();
+</script>
+
+  <script>
+/* Scripts.html — portal application logic. */
+(function () {
+  'use strict';
+  var $ = UI.$;
+
+  var state = {
+    boot: null,
+    studentsByBranch: {},
+    chips: {},
+    category: '',
+    photos: [],
+    submitting: false,
+    clientSubmissionId: UI.uuid()
+  };
+  var MAX_PHOTOS = 3;
+
+  // ---------------------------------------------------------------------------
+  // Server bridge
+  // ---------------------------------------------------------------------------
+  function callApi(action, payload) {
+    // The public PIN form adds its branch session here (window.TUY_EXTRA).
+    payload = Object.assign({}, payload || {}, window.TUY_EXTRA || {});
+    return new Promise(function (resolve) {
+      // GitHub Pages build: the browser signs in with Google and calls the core directly.
+      if (window.TUY_WEB_API) { window.TUY_WEB_API(action, payload).then(resolve); return; }
+      if (typeof google === 'undefined' || !google.script) { resolve(window.__mockApi ? window.__mockApi(action, payload) : { ok: false, error: { code: 'NETWORK', message: 'Offline preview.' } }); return; }
+      google.script.run
+        .withSuccessHandler(function (res) {
+          res = res || { ok: false, error: { code: 'SERVER_ERROR', message: 'Tiada respons.' } };
+          if (!res.ok && res.error && res.error.code === 'PIN_REQUIRED' && window.TUY_ON_PIN_REQUIRED) window.TUY_ON_PIN_REQUIRED();
+          resolve(res);
+        })
+        .withFailureHandler(function (err) { resolve({ ok: false, error: { code: 'NETWORK', message: (err && err.message) || 'Sambungan gagal.' } }); })
+        .api(action, payload);
+    });
+  }
+
+  function show(screenId) {
+    ['screen-loading', 'screen-denied', 'screen-error', 'screen-form', 'screen-success', 'screen-management', 'screen-supervisor'].forEach(function (id) {
+      var n = $(id);
+      if (n) n.hidden = id !== screenId;
+    });
+    $('submitBar').hidden = screenId !== 'screen-form' || !state.category;
+    window.scrollTo(0, 0);
+  }
+
+  function showError(msg) { $('errorText').textContent = msg; show('screen-error'); }
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  function boot() {
+    UI.hydrateIcons();
+    callApi('bootstrap', {}).then(function (res) {
+      if (!res.ok) {
+        if (res.error.code === 'PIN_REQUIRED') return; // public form: the PIN screen is already showing
+        if (res.error.code === 'NOT_AUTHORISED') {
+          $('deniedEmail').textContent = res.error.email || '';
+          show('screen-denied');
+        } else {
+          showError(res.error.message);
+        }
+        return;
+      }
+      state.boot = res.data;
+      renderUser(res.data.user);
+      initForm(res.data);
+      if (res.data.features && res.data.features.management && window.Mgmt) {
+        document.body.classList.add('is-mgmt');
+        document.querySelectorAll('.back-to-mgmt').forEach(function (b) {
+          b.hidden = false;
+          b.onclick = function () { show('screen-management'); window.Mgmt.refresh(); };
+        });
+        show('screen-management');
+        window.Mgmt.init(res.data);
+      } else if (res.data.features && res.data.features.supervisor && window.Sup) {
+        document.body.classList.add('is-mgmt');
+        document.querySelectorAll('.back-to-mgmt').forEach(function (b) {
+          b.hidden = false;
+          b.textContent = '← Semakan penyelia';
+          b.onclick = function () { show('screen-supervisor'); window.Sup.refresh(); };
+        });
+        show('screen-supervisor');
+        window.Sup.init(res.data);
+      } else {
+        show('screen-form');
+      }
+    });
+  }
+
+  // Shared with the management module.
+  window.App = {
+    callApi: callApi,
+    show: show,
+    openForm: function () { show('screen-form'); }
+  };
+
+  var ROLE_LABEL = { TEACHER: 'Guru', PENYELIA: 'Penyelia', MANAGEMENT: 'Pengurusan', SUPER_ADMIN: 'Pentadbir' };
+
+  function renderUser(u) {
+    $('userChip').hidden = false;
+    $('userName').textContent = u.name || u.email;
+    $('userRole').textContent = ROLE_LABEL[u.role] || u.role;
+    $('userAvatar').textContent = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+    $('reporterEmail').value = u.email;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Form setup
+  // ---------------------------------------------------------------------------
+  var studentCombo;
+
+  function initForm(d) {
+    $('stageNotice').hidden = !!(d.features && d.features.submission);
+
+    // Date: today by default; no future dates; limited back-dating.
+    var date = $('incidentDate');
+    date.max = d.limits.today;
+    date.min = addDays(d.limits.today, -d.limits.maxBackdateDays);
+    date.value = d.limits.today;
+
+    studentCombo = UI.Combobox($('studentCombo'), {
+      placeholder: 'Cari nama kanak-kanak…',
+      emptyText: 'Pilih cawangan dahulu.',
+      onChange: function () { clearFieldError('studentId'); }
+    });
+    studentCombo.setDisabled(true, 'Pilih cawangan dahulu');
+
+    // Branch list comes from the server (only branches this user may report for).
+    state.branchChips = UI.ChipGroup($('branchChips'),
+      d.branches.map(function (b) { return { code: b.id, label: b.name }; }),
+      function (v) {
+        if (v === state.branchId) return;
+        state.branchId = v;
+        clearFieldError('branchId');
+        loadStudents(v);
+      });
+    if (d.branches.length === 1) state.branchChips.set(d.branches[0].id);
+
+    // Enter in a text box must never send the report (phone keyboards' "Go").
+    $('reportForm').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault();
+    });
+
+    renderCategory(d.options.REPORT_CATEGORY);
+
+    document.querySelectorAll('.chips[data-group]').forEach(function (host) {
+      var name = host.dataset.name;
+      state.chips[name] = UI.ChipGroup(host, d.options[host.dataset.group] || [], function (v) {
+        clearFieldError(name);
+        if (name === 'incidentCause') toggleWrap('causeOtherWrap', v === 'OTHER');
+        if (name === 'bodyParts') toggleWrap('bodyOtherWrap', v.indexOf('OTHER') !== -1);
+      });
+    });
+
+
+    $('photoInput').addEventListener('change', onPhotosPicked);
+    $('reportForm').addEventListener('submit', onSubmit);
+    $('reportForm').addEventListener('input', function (e) {
+      var f = e.target.closest('.field');
+      if (f && f.dataset.field) clearFieldError(f.dataset.field);
+    });
+    $('newReportBtn').addEventListener('click', resetForm);
+    UI.hydrateIcons();
+  }
+
+  function renderCategory(options) {
+    var host = $('categoryChoices');
+    var meta = {
+      INJURY: { ico: 'bandage', s: 'Luka, lebam, jatuh' },
+      HEALTH: { ico: 'thermo', s: 'Demam, sakit, alahan' },
+      BOTH: { ico: 'both', s: 'Kecederaan & kesihatan' }
+    };
+    host.innerHTML = '';
+    options.forEach(function (o) {
+      var m = meta[o.code] || { ico: 'info', s: '' };
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+      b.dataset.code = o.code;
+      b.innerHTML = '<span class="ico">' + UI.icon(m.ico) + '</span><span><span class="t"></span><br><span class="s"></span></span>';
+      b.querySelector('.t').textContent = o.label.replace(/\s*\(.*\)$/, '');
+      b.querySelector('.s').textContent = m.s;
+      b.addEventListener('click', function () { setCategory(o.code); });
+      host.appendChild(b);
+    });
+  }
+
+  function setCategory(code) {
+    state.category = code;
+    document.querySelectorAll('#categoryChoices .choice').forEach(function (b) {
+      b.setAttribute('aria-checked', b.dataset.code === code ? 'true' : 'false');
+    });
+    clearFieldError('category');
+    $('sectionInjury').hidden = !(code === 'INJURY' || code === 'BOTH');
+    $('sectionHealth').hidden = !(code === 'HEALTH' || code === 'BOTH');
+    $('sectionAction').hidden = false;
+    // Public teacher form: the educator responsible is recorded as the reporter.
+    $('sectionReporter').hidden = document.body.classList.contains('kiosk');
+    $('submitBar').hidden = false;
+  }
+
+  function loadStudents(branchId) {
+    if (!branchId) { studentCombo.setItems([]); studentCombo.setDisabled(true, 'Pilih cawangan dahulu'); return; }
+    if (state.studentsByBranch[branchId]) {
+      studentCombo.setItems(state.studentsByBranch[branchId]);
+      studentCombo.setDisabled(false, 'Cari nama kanak-kanak…');
+      return;
+    }
+    studentCombo.setDisabled(true, 'Memuatkan senarai…');
+    callApi('listStudents', { branchId: branchId }).then(function (res) {
+      if (state.branchId !== branchId) return;
+      if (!res.ok) { UI.toast(res.error.message, true); studentCombo.setDisabled(true, 'Senarai tidak dapat dimuatkan'); return; }
+      state.studentsByBranch[branchId] = res.data.students;
+      studentCombo.setItems(res.data.students);
+      studentCombo.setDisabled(false, 'Cari nama kanak-kanak…');
+      $('studentHelp').textContent = res.data.students.length + ' kanak-kanak aktif di cawangan ini. Taip sebahagian nama untuk mencari.';
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Photos
+  // ---------------------------------------------------------------------------
+  function onPhotosPicked(e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    var room = MAX_PHOTOS - state.photos.length;
+    if (files.length > room) UI.toast('Maksimum ' + MAX_PHOTOS + ' gambar sahaja.', true);
+    var maxBytes = (state.boot.limits.maxPhotoMb || 8) * 1024 * 1024;
+    files.slice(0, room).reduce(function (p, f) {
+      return p.then(function () {
+        return UI.compressImage(f).then(function (img) {
+          if (img.bytes > maxBytes) throw new Error('Gambar terlalu besar selepas dimampatkan.');
+          state.photos.push(img);
+          renderPhotos();
+          clearFieldError('photos');
+        }).catch(function (err) { UI.toast(err.message, true); });
+      });
+    }, Promise.resolve());
+  }
+
+  function renderPhotos() {
+    var grid = $('photoGrid');
+    grid.innerHTML = '';
+    state.photos.forEach(function (p, i) {
+      var d = document.createElement('div');
+      d.className = 'photo-item';
+      var img = document.createElement('img'); img.src = p.dataUrl; img.alt = 'Gambar ' + (i + 1);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.setAttribute('aria-label', 'Buang gambar ' + (i + 1)); rm.innerHTML = UI.icon('x', 16);
+      rm.addEventListener('click', function () { state.photos.splice(i, 1); renderPhotos(); });
+      var sz = document.createElement('span'); sz.className = 'size'; sz.textContent = Math.round(p.bytes / 1024) + ' KB';
+      d.appendChild(img); d.appendChild(rm); d.appendChild(sz);
+      grid.appendChild(d);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Validation
+  // ---------------------------------------------------------------------------
+  function val(id) { return ($(id).value || '').trim(); }
+
+  function collect() {
+    var cat = state.category;
+    var injury = cat === 'INJURY' || cat === 'BOTH';
+    var health = cat === 'HEALTH' || cat === 'BOTH';
+    var data = {
+      clientSubmissionId: state.clientSubmissionId,
+      incidentDate: val('incidentDate'),
+      branchId: state.branchId || '',
+      studentId: studentCombo.value(),
+      category: cat,
+      actionTaken: val('actionTaken'),
+      actionTime: val('actionTime'),
+      educatorName: val('educatorName'),
+      reporterName: document.body.classList.contains('kiosk') ? val('educatorName') : val('reporterName')
+    };
+    if (injury) {
+      data.injuryOrigin = state.chips.injuryOrigin.value();
+      data.incidentCause = state.chips.incidentCause.value();
+      data.incidentCauseOther = val('incidentCauseOther');
+      data.bodyParts = state.chips.bodyParts.value();
+      data.bodyPartOther = val('bodyPartOther');
+      data.severity = state.chips.severity.value();
+      data.incidentTime = val('incidentTime');
+      data.injuryDescription = val('injuryDescription');
+    }
+    if (health) {
+      data.healthProblem = val('healthProblem');
+      data.symptoms = val('symptoms');
+      data.symptomTime = val('symptomTime');
+    }
+    return data;
+  }
+
+  function validate(d) {
+    var e = {};
+    var REQ = 'Ruangan ini wajib diisi.';
+    var lim = state.boot.limits;
+    if (!d.incidentDate) e.incidentDate = REQ;
+    else if (d.incidentDate > lim.today) e.incidentDate = 'Tarikh tidak boleh pada masa hadapan.';
+    else if (d.incidentDate < addDays(lim.today, -lim.maxBackdateDays)) e.incidentDate = 'Tarikh terlalu lama. Hubungi pengurusan.';
+    if (!d.branchId) e.branchId = 'Sila pilih cawangan.';
+    if (!d.studentId) e.studentId = 'Sila pilih nama daripada senarai.';
+    if (!d.category) e.category = 'Sila pilih jenis laporan.';
+
+    if (d.category === 'INJURY' || d.category === 'BOTH') {
+      if (!d.injuryOrigin) e.injuryOrigin = 'Sila pilih satu.';
+      if (!d.incidentCause) e.incidentCause = 'Sila pilih satu.';
+      if (d.incidentCause === 'OTHER' && !d.incidentCauseOther) e.incidentCauseOther = REQ;
+      if (!d.bodyParts.length) e.bodyParts = 'Pilih sekurang-kurangnya satu.';
+      if (d.bodyParts.indexOf('OTHER') !== -1 && !d.bodyPartOther) e.bodyPartOther = REQ;
+      if (!d.severity) e.severity = 'Sila pilih tahap.';
+      if (!d.incidentTime) e.incidentTime = REQ;
+      if (!d.injuryDescription) e.injuryDescription = REQ;
+      if (!state.photos.length) e.photos = 'Gambar bukti wajib untuk laporan kecederaan.';
+    }
+    if (d.category === 'HEALTH' || d.category === 'BOTH') {
+      if (!d.healthProblem) e.healthProblem = REQ;
+      if (!d.symptoms) e.symptoms = REQ;
+      if (!d.symptomTime) e.symptomTime = REQ;
+    }
+    if (d.category) {
+      if (!d.actionTaken) e.actionTaken = REQ;
+      if (!d.actionTime) e.actionTime = REQ;
+      if (!d.educatorName) e.educatorName = REQ;
+      if (!d.reporterName && !document.body.classList.contains('kiosk')) e.reporterName = REQ;
+    }
+    // No future times on today's date.
+    if (d.incidentDate === lim.today) {
+      var now = nowHHMM();
+      ['incidentTime', 'symptomTime', 'actionTime'].forEach(function (k) {
+        if (d[k] && d[k] > now && !e[k]) e[k] = 'Masa tidak boleh pada masa hadapan.';
+      });
+    }
+    return e;
+  }
+
+  function showErrors(errors) {
+    var first = null;
+    Object.keys(errors).forEach(function (k) {
+      var f = document.querySelector('.field[data-field="' + k + '"]');
+      if (!f) return;
+      f.classList.add('invalid');
+      f.querySelector('.error-msg').textContent = errors[k];
+      if (!first) first = f;
+    });
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var focusable = first.querySelector('input:not([type=file]), select, textarea, button');
+      if (focusable) setTimeout(function () { focusable.focus({ preventScroll: true }); }, 300);
+    }
+    UI.toast('Sila lengkapkan ' + Object.keys(errors).length + ' ruangan yang ditanda.', true);
+  }
+
+  function clearFieldError(name) {
+    var f = document.querySelector('.field[data-field="' + name + '"]');
+    if (f) f.classList.remove('invalid');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Submit
+  // ---------------------------------------------------------------------------
+  function onSubmit(ev) {
+    ev.preventDefault();
+    if (state.submitting) return;
+    document.querySelectorAll('.field.invalid').forEach(function (f) { f.classList.remove('invalid'); });
+
+    var data = collect();
+    var errors = validate(data);
+    if (Object.keys(errors).length) { showErrors(errors); return; }
+
+    data.photos = state.photos.map(function (p) {
+      return { name: p.name, mimeType: p.mimeType, data: p.dataUrl.split(',')[1] };
+    });
+    setSubmitting(true);
+    callApi('submitIncident', data).then(function (res) {
+      setSubmitting(false);
+      if (res.ok) {
+        $('successId').textContent = res.data.reportId;
+        $('successTime').textContent = res.data.submittedAt;
+        show('screen-success');
+        return;
+      }
+      if (res.error.fields) showErrors(res.error.fields);
+      else UI.toast(res.error.message, res.error.code !== 'NOT_AVAILABLE');
+    });
+  }
+
+  function setSubmitting(on) {
+    state.submitting = on;
+    var b = $('submitBtn');
+    b.disabled = on;
+    b.querySelector('.label-text').textContent = on ? 'Menghantar…' : 'Hantar laporan';
+    var ico = b.querySelector('[data-icon]');
+    ico.innerHTML = on ? '<span class="spinner"></span>' : UI.icon('send');
+  }
+
+  function resetForm() {
+    $('reportForm').reset();
+    $('incidentDate').value = state.boot.limits.today;
+    $('reporterEmail').value = state.boot.user.email;
+    state.branchId = ''; state.branchChips.reset(); studentCombo.setDisabled(true, 'Pilih cawangan dahulu');
+    if (state.boot.branches.length === 1) state.branchChips.set(state.boot.branches[0].id);
+    studentCombo.reset();
+    Object.keys(state.chips).forEach(function (k) { state.chips[k].reset(); });
+    state.category = '';
+    document.querySelectorAll('#categoryChoices .choice').forEach(function (b) { b.setAttribute('aria-checked', 'false'); });
+    ['sectionInjury', 'sectionHealth', 'sectionAction', 'sectionReporter', 'causeOtherWrap', 'bodyOtherWrap'].forEach(function (id) { $(id).hidden = true; });
+    state.photos = []; renderPhotos();
+    state.clientSubmissionId = UI.uuid();
+    show('screen-form');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Utils
+  // ---------------------------------------------------------------------------
+  function toggleWrap(id, on) { $(id).hidden = !on; }
+  function addDays(ymd, n) {
+    var p = ymd.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+    return d.toISOString().slice(0, 10);
+  }
+  function nowHHMM() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  // The public PIN form runs its gate first, then boots the form.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.TUY_GATE) window.TUY_GATE(boot); else boot();
+  });
+})();
+</script>
+
+  <script>
+/* ManagementScripts.html — management portal (homepage, dashboards, records,
+ * incident details, review workflow). Every call goes through App.callApi;
+ * the server enforces the management role on each one. User text is only
+ * ever inserted as text (UI.el), never as HTML. */
+window.Mgmt = (function () {
+  'use strict';
+  var $ = UI.$, el = UI.el;
+  var boot, labels = {};
+  var dashState = { branchId: 'ALL', from: '', to: '', category: '', severity: '', status: '' };
+  var recState = { q: '', branchId: 'ALL', from: '', to: '', category: '', severity: '', status: '', followUp: '', sort: 'desc', page: 1 };
+  var current = { view: 'home', detail: null, detailFrom: 'records' };
+  var SERIES = [
+    { key: 'INJURY', label: 'Kecederaan', color: '#2a78d6' },
+    { key: 'HEALTH', label: 'Kesihatan', color: '#eb6834' },
+    { key: 'BOTH', label: 'Kedua-duanya', color: '#1baf7a' }
+  ];
+
+  function api(action, payload) {
+    return App.callApi(action, payload).then(function (res) {
+      if (!res.ok) {
+        UI.toast(res.error.message, true);
+        if (res.error.code === 'CONFLICT' && current.detail) openDetail(current.detail.reportId, current.detailFrom);
+        throw res.error;
+      }
+      return res.data;
+    });
+  }
+
+  function label(group, code) {
+    var o = (labels[group] || []).find(function (x) { return x.code === code; });
+    return o ? o.label.replace(/\s*\(.*\)$/, '') : (code || '—');
+  }
+  function branchName(id) {
+    var b = boot.branches.find(function (x) { return x.id === id; });
+    return b ? b.name : id;
+  }
+  function fmtDate(ymd) {
+    if (!ymd) return '—';
+    var p = String(ymd).slice(0, 10).split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ymd;
+  }
+  function fmtDateTime(s) {
+    if (!s) return '—';
+    return fmtDate(s) + (String(s).length > 10 ? ' ' + String(s).slice(11, 16) : '');
+  }
+  function badge(group, code) { return el('span', { class: 'badge b-' + code }, label(group, code)); }
+  function loading(host) { host.innerHTML = ''; host.appendChild(el('p', { class: 'empty' }, 'Memuatkan…')); }
+
+  // ---------------------------------------------------------------------------
+  // Navigation
+  // ---------------------------------------------------------------------------
+  function go(view) {
+    current.view = view;
+    if (view === 'form') { App.openForm(); return; }
+    ['home', 'dash', 'records', 'detail', 'student', 'analytics', 'reports', 'admin'].forEach(function (v) { $('view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.mnav-btn').forEach(function (b) {
+      var on = b.dataset.view === view || (view === 'dash' && b.dataset.view === 'home') || (view === 'detail' && b.dataset.view === current.detailFrom);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 1: Homepage
+  // ---------------------------------------------------------------------------
+  function loadHome() {
+    var host = $('branchCards');
+    loading(host);
+    api('mgmtHome', {}).then(function (d) {
+      $('homeToday').textContent = 'Hari ini ' + fmtDate(d.today);
+      host.innerHTML = '';
+      ranking = d.ranking;
+      renderRanking();
+      host.appendChild(branchCard(d.all, true));
+      d.branches.forEach(function (b) { host.appendChild(branchCard(b, false)); });
+    }).catch(function () {});
+  }
+
+  var ranking = null, rankTab = 'week';
+  function renderRanking() {
+    var host = $('rankList'); host.innerHTML = '';
+    var list = ranking ? ranking[rankTab] : [];
+    document.querySelectorAll('#rankTabs .chip').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.rank === rankTab ? 'true' : 'false'); });
+    if (!list || !list.length) { host.appendChild(el('p', { class: 'empty' }, 'Tiada laporan kecederaan dalam tempoh ini.')); return; }
+    host.appendChild(el('ol', { class: 'mini-list' }, list.map(function (s, i) {
+      return el('li', { tabindex: '0', role: 'button', onclick: function () { openStudent(s.studentId); },
+        onkeydown: function (e) { if (e.key === 'Enter') openStudent(s.studentId); } }, [
+        el('span', { class: 'badge b-neutral', style: 'min-width:32px;justify-content:center' }, String(i + 1)),
+        el('div', { class: 'who' }, [el('b', {}, s.studentName), el('span', {}, branchName(s.branchId) + ' · terakhir ' + fmtDate(s.last))]),
+        s.serious ? el('span', { class: 'badge b-SERIOUS' }, s.serious + ' serius') : null,
+        el('span', { class: 'badge b-REQUIRES_ACTION' }, s.count + ' kecederaan')
+      ]);
+    })));
+  }
+
+  function branchCard(c, isAll) {
+    function n(v, l) { return el('div', {}, [el('div', { class: 'num' }, String(v)), el('div', { class: 'lbl' }, l)]); }
+    return el('button', { type: 'button', class: 'bcard' + (isAll ? ' all' : ''), onclick: function () { openDash(c.id); } }, [
+      el('h3', {}, isAll ? 'SEMUA CAWANGAN' : c.name),
+      el('div', { class: 'code' }, isAll ? 'All branches' : c.id),
+      el('div', { class: 'nums' }, [n(c.today, 'Laporan hari ini'), n(c.pendingReview, 'Menunggu semakan'), n(c.seriousThisMonth, 'Serius (bulan ini)')]),
+      c.needsAttention ? el('div', { class: 'flag' }, '● ' + c.needsAttention + ' perlu perhatian segera') : null,
+      c.repeatedStudents ? el('div', { class: 'flag' }, '● ' + c.repeatedStudents + ' kanak-kanak dengan kecederaan berulang') : null
+    ]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 2/3: Dashboard
+  // ---------------------------------------------------------------------------
+  function openDash(branchId) {
+    dashState.branchId = branchId;
+    go('dash');
+    loadDash();
+  }
+
+  function loadDash() {
+    $('dashTitle').textContent = dashState.branchId === 'ALL' ? 'Semua Cawangan' : branchName(dashState.branchId);
+    ['dashStats', 'dashAttention', 'chartTrend', 'chartCategory', 'chartSeverity', 'chartOrigin', 'chartCompare', 'dashRecent'].forEach(function (id) { loading($(id)); });
+    api('mgmtDashboard', dashState).then(renderDash).catch(function () {});
+  }
+
+  function renderDash(d) {
+    $('dfFrom').value = d.period.from;
+    $('dfTo').value = d.period.to;
+    dashState.from = d.period.from; dashState.to = d.period.to;
+
+    var s = d.stats;
+    var tiles = [
+      [s.total, 'Jumlah laporan (tempoh)'], [s.today, 'Laporan hari ini'],
+      [s.injury, 'Kecederaan'], [s.health, 'Kesihatan'],
+      [s.fromHome, 'Kecederaan dari rumah'], [s.atTaska, 'Kecederaan di taska'],
+      [s.serious, 'Insiden serius', s.serious ? 'alert' : ''],
+      [s.pendingReview, 'Menunggu semakan (semua)', s.pendingReview ? 'warn' : ''],
+      [s.followUpsOpen, 'Susulan belum selesai (semua)', s.followUpsOpen ? 'warn' : ''],
+      [s.parentNotInformed, 'Belum maklum ibu bapa (semua)', s.parentNotInformed ? 'warn' : '']
+    ];
+    var host = $('dashStats'); host.innerHTML = '';
+    tiles.forEach(function (t) {
+      host.appendChild(el('div', { class: 'stat ' + (t[2] || '') }, [el('div', { class: 'v' }, String(t[0])), el('div', { class: 'k' }, t[1])]));
+    });
+
+    $('panelRepeated').hidden = !d.repeated.length;
+    $('repeatedRule').textContent = d.repeatRule.threshold + ' atau lebih laporan kecederaan dalam ' + d.repeatRule.windowDays +
+      ' hari. Ini makluman pentadbiran untuk semakan, bukan kesimpulan kecuaian.';
+    var rh = $('dashRepeated'); rh.innerHTML = '';
+    if (d.repeated.length) {
+      rh.appendChild(el('ul', { class: 'mini-list' }, d.repeated.map(function (s) {
+        return el('li', { tabindex: '0', role: 'button', onclick: function () { openStudent(s.studentId); },
+          onkeydown: function (e) { if (e.key === 'Enter') openStudent(s.studentId); } }, [
+          el('div', { class: 'who' }, [el('b', {}, s.studentName), el('span', {}, s.branchId + ' · ' + s.reportIds.join(', '))]),
+          el('span', { class: 'badge b-REQUIRES_ACTION' }, s.count + ' kecederaan')
+        ]);
+      })));
+    }
+    renderMiniList($('dashAttention'), d.attention, 'Tiada perkara yang perlu perhatian. Alhamdulillah.', 'dash');
+    renderMiniList($('dashRecent'), d.recent, 'Belum ada laporan.', 'dash');
+
+    UI.columns($('chartTrend'), d.trend, SERIES, { label: 'Laporan bulanan mengikut jenis' });
+    UI.hbar($('chartCategory'), d.byCategory.map(function (o) { return { label: label('REPORT_CATEGORY', o.code), value: o.count }; }), { label: 'Jenis laporan' });
+    UI.hbar($('chartSeverity'), d.bySeverity.map(function (o) { return { label: label('SEVERITY', o.code), value: o.count }; }), { label: 'Keterukan', empty: 'Tiada laporan kecederaan.' });
+    UI.hbar($('chartOrigin'), d.byOrigin.map(function (o) { return { label: label('INJURY_ORIGIN', o.code), value: o.count }; }), { label: 'Asal kecederaan', empty: 'Tiada laporan kecederaan.' });
+
+    $('panelCompare').hidden = d.scope !== 'ALL';
+    if (d.scope === 'ALL') {
+      UI.hbar($('chartCompare'), d.comparison.map(function (c) {
+        return { label: c.name, value: c.count, note: c.per100 != null ? c.per100 + ' / 100 kanak-kanak' : (c.serious ? c.serious + ' serius' : '') };
+      }), { label: 'Perbandingan cawangan' });
+    }
+  }
+
+  function renderMiniList(host, rows, emptyText, from) {
+    host.innerHTML = '';
+    if (!rows.length) { host.appendChild(el('p', { class: 'empty' }, emptyText)); return; }
+    host.appendChild(el('ul', { class: 'mini-list' }, rows.map(function (r) {
+      return el('li', { tabindex: '0', role: 'button', onclick: function () { openDetail(r.reportId, from); },
+        onkeydown: function (e) { if (e.key === 'Enter') openDetail(r.reportId, from); } }, [
+        el('div', { class: 'who' }, [el('b', {}, r.studentName), el('span', {}, r.reportId + ' · ' + fmtDate(r.incidentDate) + ' · ' + label('REPORT_CATEGORY', r.category))]),
+        r.severity ? badge('SEVERITY', r.severity) : null,
+        badge('MANAGEMENT_STATUS', r.status)
+      ]);
+    })));
+  }
+
+  function bindDashFilters() {
+    fillSelect($('dfCategory'), 'REPORT_CATEGORY', 'Semua');
+    fillSelect($('dfSeverity'), 'SEVERITY', 'Semua');
+    fillSelect($('dfStatus'), 'MANAGEMENT_STATUS', 'Semua');
+    [['dfFrom', 'from'], ['dfTo', 'to'], ['dfCategory', 'category'], ['dfSeverity', 'severity'], ['dfStatus', 'status']].forEach(function (p) {
+      $(p[0]).addEventListener('change', function () { dashState[p[1]] = $(p[0]).value; loadDash(); });
+    });
+    document.querySelectorAll('[data-preset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = boot.limits.today, p = b.dataset.preset;
+        dashState.to = t;
+        dashState.from = p === 'month' ? t.slice(0, 8) + '01' : p === 'year' ? t.slice(0, 5) + '01-01' : addDays(t, -29);
+        loadDash();
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 4: Records
+  // ---------------------------------------------------------------------------
+  function loadRecords() {
+    var tbody = $('recordsTable').querySelector('tbody');
+    tbody.innerHTML = '';
+    tbody.appendChild(el('tr', {}, el('td', { colspan: '10', class: 'empty' }, 'Memuatkan…')));
+    if (recState.status === 'DELETED') { loadDeleted(tbody); return; }
+    api('listIncidents', recState).then(function (d) {
+      $('rfCount').textContent = d.total + ' laporan';
+      tbody.innerHTML = '';
+      if (!d.rows.length) tbody.appendChild(el('tr', {}, el('td', { colspan: '10', class: 'empty' }, 'Tiada laporan sepadan dengan carian.')));
+      d.rows.forEach(function (r) {
+        tbody.appendChild(el('tr', { tabindex: '0', onclick: function () { openDetail(r.reportId, 'records'); },
+          onkeydown: function (e) { if (e.key === 'Enter') openDetail(r.reportId, 'records'); } }, [
+          el('td', { class: 'mono', 'data-k': 'ID' }, r.reportId),
+          el('td', { 'data-k': 'Tarikh' }, fmtDate(r.incidentDate)),
+          el('td', { 'data-k': 'Cawangan' }, r.branchId),
+          el('td', { class: 'cell-name' }, r.studentName),
+          el('td', { 'data-k': 'Jenis' }, label('REPORT_CATEGORY', r.category)),
+          el('td', { 'data-k': 'Punca', class: r.cause ? '' : 'cell-empty' }, r.cause ? label('INCIDENT_CAUSE', r.cause) : '—'),
+          el('td', { class: r.severity ? 'cell-badge' : 'cell-empty' }, r.severity ? badge('SEVERITY', r.severity) : '—'),
+          el('td', { 'data-k': 'Pelapor' }, r.reporterName),
+          el('td', { class: 'cell-badge' }, badge('MANAGEMENT_STATUS', r.status)),
+          el('td', { class: 'cell-open' }, el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function (e) { e.stopPropagation(); openDetail(r.reportId, 'records'); } }, 'Buka'))
+        ]));
+      });
+      renderPager(d);
+    }).catch(function () {});
+  }
+
+  /** Super Admin: reports deleted by mistake, with who/when/why. */
+  function loadDeleted(tbody) {
+    $('rfPager').innerHTML = '';
+    api('listDeleted', {}).then(function (d) {
+      $('rfCount').textContent = d.rows.length + ' laporan dipadam';
+      tbody.innerHTML = '';
+      if (!d.rows.length) tbody.appendChild(el('tr', {}, el('td', { colspan: '10', class: 'empty' }, 'Tiada laporan dipadam.')));
+      d.rows.forEach(function (r) {
+        tbody.appendChild(el('tr', { tabindex: '0', onclick: function () { openDetail(r.reportId, 'records'); } }, [
+          el('td', { class: 'mono', 'data-k': 'ID' }, r.reportId),
+          el('td', { 'data-k': 'Tarikh' }, fmtDate(r.incidentDate)),
+          el('td', { 'data-k': 'Cawangan' }, r.branchId),
+          el('td', { class: 'cell-name' }, r.studentName),
+          el('td', { 'data-k': 'Jenis' }, label('REPORT_CATEGORY', r.category)),
+          el('td', { 'data-k': 'Sebab', colspan: '3' }, r.reason),
+          el('td', { 'data-k': 'Dipadam' }, r.deletedBy + ' · ' + fmtDateTime(r.deletedAt)),
+          el('td', { class: 'cell-badge' }, el('span', { class: 'badge b-CLOSED' }, 'Dipadam'))
+        ]));
+      });
+    }).catch(function () {});
+  }
+
+  function renderPager(d) {
+    var host = $('rfPager'); host.innerHTML = '';
+    if (d.pages <= 1) return;
+    host.appendChild(el('button', { type: 'button', class: 'btn btn-ghost btn-sm', disabled: d.page <= 1, onclick: function () { recState.page--; loadRecords(); } }, '← Sebelum'));
+    host.appendChild(el('span', {}, 'Halaman ' + d.page + ' / ' + d.pages));
+    host.appendChild(el('button', { type: 'button', class: 'btn btn-ghost btn-sm', disabled: d.page >= d.pages, onclick: function () { recState.page++; loadRecords(); } }, 'Seterusnya →'));
+  }
+
+  function bindRecordFilters() {
+    var bs = $('rfBranch');
+    bs.appendChild(new Option('Semua cawangan', 'ALL'));
+    boot.branches.forEach(function (b) { bs.appendChild(new Option(b.name, b.id)); });
+    fillSelect($('rfCategory'), 'REPORT_CATEGORY', 'Semua');
+    fillSelect($('rfSeverity'), 'SEVERITY', 'Semua');
+    fillSelect($('rfStatus'), 'MANAGEMENT_STATUS', 'Semua');
+    if (boot.features && boot.features.superAdmin) $('rfStatus').appendChild(new Option('Dipadam (Super Admin)', 'DELETED'));
+    var fu = $('rfFollowUp');
+    fu.appendChild(new Option('Semua', ''));
+    fu.appendChild(new Option('Belum selesai', 'OPEN'));
+    (labels.FOLLOW_UP_STATUS || []).forEach(function (o) { fu.appendChild(new Option(label('FOLLOW_UP_STATUS', o.code), o.code)); });
+
+    var map = [['rfBranch', 'branchId'], ['rfFrom', 'from'], ['rfTo', 'to'], ['rfCategory', 'category'], ['rfSeverity', 'severity'], ['rfStatus', 'status'], ['rfFollowUp', 'followUp']];
+    map.forEach(function (p) { $(p[0]).addEventListener('change', function () { recState[p[1]] = $(p[0]).value; recState.page = 1; loadRecords(); }); });
+    var t;
+    $('rfQ').addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { recState.q = $('rfQ').value.trim(); recState.page = 1; loadRecords(); }, 350);
+    });
+    $('rfSort').addEventListener('click', function () {
+      recState.sort = recState.sort === 'desc' ? 'asc' : 'desc';
+      $('rfSort').textContent = recState.sort === 'desc' ? 'Tarikh: terbaru dahulu ↓' : 'Tarikh: terlama dahulu ↑';
+      loadRecords();
+    });
+    $('rfReset').addEventListener('click', function () {
+      recState = { q: '', branchId: 'ALL', from: '', to: '', category: '', severity: '', status: '', followUp: '', sort: 'desc', page: 1 };
+      $('rfQ').value = ''; map.forEach(function (p) { $(p[0]).value = recState[p[1]]; });
+      loadRecords();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 6: Student history
+  // ---------------------------------------------------------------------------
+  function bindStudent() {
+    var t;
+    $('shQ').addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(searchStudents, 350);
+    });
+  }
+
+  function searchStudents() {
+    var q = $('shQ').value.trim();
+    var ul = $('shResults');
+    if (q.length < 2) { ul.hidden = true; return; }
+    api('searchStudents', { q: q }).then(function (d) {
+      ul.innerHTML = '';
+      ul.hidden = false;
+      if (!d.students.length) { ul.appendChild(el('li', {}, el('span', { class: 'empty' }, 'Tiada nama sepadan.'))); return; }
+      d.students.forEach(function (s) {
+        ul.appendChild(el('li', { tabindex: '0', role: 'button', onclick: function () { openStudent(s.id); },
+          onkeydown: function (e) { if (e.key === 'Enter') openStudent(s.id); } }, [
+          el('div', { class: 'who' }, [el('b', {}, s.name), el('span', {}, branchName(s.branchId) + (s.cls ? ' · ' + s.cls : '') + (s.status !== 'ACTIVE' ? ' · ' + s.status : ''))]),
+          el('span', { class: 'badge b-neutral' }, s.reports + ' laporan')
+        ]));
+      });
+    }).catch(function () {});
+  }
+
+  function openStudent(studentId) {
+    go('student');
+    $('shResults').hidden = true;
+    $('shBody').hidden = false;
+    $('shName').textContent = 'Memuatkan…';
+    loading($('shTimeline'));
+    api('studentHistory', { studentId: studentId }).then(renderStudent).catch(function () {});
+  }
+
+  function renderStudent(d) {
+    $('shName').textContent = d.student.name;
+    var b = $('shBadges'); b.innerHTML = '';
+    b.appendChild(el('span', { class: 'badge b-neutral' }, d.student.branchName));
+    if (d.student.cls) b.appendChild(el('span', { class: 'badge b-neutral' }, d.student.cls));
+    if (d.student.status !== 'ACTIVE') b.appendChild(el('span', { class: 'badge b-CLOSED' }, d.student.status));
+
+    var rp = $('shRepeat');
+    rp.hidden = !d.repeated.active;
+    rp.textContent = d.repeated.active
+      ? 'Perhatian: ' + d.repeated.countInWindow + ' laporan kecederaan dalam ' + d.repeated.windowDays + ' hari terakhir (' +
+        d.repeated.reportIds.join(', ') + '). Ini makluman pentadbiran untuk semakan, bukan kesimpulan kecuaian atau salah laku.'
+      : '';
+
+    var st = $('shStats'); st.innerHTML = '';
+    [[d.totals.reports, 'Jumlah laporan'], [d.totals.injury, 'Kecederaan'], [d.totals.health, 'Kesihatan'], [d.totals.serious, 'Serius', d.totals.serious ? 'alert' : '']]
+      .forEach(function (t) { st.appendChild(el('div', { class: 'stat ' + (t[2] || '') }, [el('div', { class: 'v' }, String(t[0])), el('div', { class: 'k' }, t[1])])); });
+
+    var tl = $('shTimeline'); tl.innerHTML = '';
+    if (!d.timeline.length) { tl.appendChild(el('li', {}, el('span', { class: 't' }, 'Tiada laporan untuk kanak-kanak ini.'))); return; }
+    d.timeline.forEach(function (r) {
+      tl.appendChild(el('li', { style: 'cursor:pointer', tabindex: '0', onclick: function () { openDetail(r.reportId, 'student'); },
+        onkeydown: function (e) { if (e.key === 'Enter') openDetail(r.reportId, 'student'); } }, [
+        el('div', { class: 't' }, fmtDate(r.incidentDate) + ' · ' + r.reportId + (r.flagged ? ' · ● berulang' : '')),
+        el('div', { class: 'badges', style: 'margin:3px 0' }, [
+          el('span', { class: 'badge b-neutral' }, label('REPORT_CATEGORY', r.category)),
+          r.severity ? badge('SEVERITY', r.severity) : null,
+          badge('MANAGEMENT_STATUS', r.status)
+        ]),
+        el('div', {}, [r.bodyParts.length ? r.bodyParts.map(function (x) { return label('BODY_PART', x); }).join(', ') + ' — ' : '', r.summary])
+      ]));
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 7: Analytics
+  // ---------------------------------------------------------------------------
+  var anState = { branchId: 'ALL', from: '', to: '' };
+
+  function bindAnalytics() {
+    var bs = $('anBranch');
+    bs.appendChild(new Option('Semua cawangan', 'ALL'));
+    boot.branches.forEach(function (b) { bs.appendChild(new Option(b.name, b.id)); });
+    [['anBranch', 'branchId'], ['anFrom', 'from'], ['anTo', 'to']].forEach(function (p) {
+      $(p[0]).addEventListener('change', function () { anState[p[1]] = $(p[0]).value; loadAnalytics(); });
+    });
+  }
+
+  function loadAnalytics() {
+    ['anTotals', 'anMonth', 'anCategory', 'anOrigin', 'anBody', 'anSeverity', 'anCause', 'anTime', 'anRepeated'].forEach(function (id) { loading($(id)); });
+    api('analytics', anState).then(renderAnalytics).catch(function () {});
+  }
+
+  function opts(group, arr) { return arr.map(function (o) { return { label: label(group, o.code), value: o.count }; }); }
+
+  function table(host, head, rows) {
+    host.innerHTML = '';
+    host.appendChild(el('thead', {}, el('tr', {}, head.map(function (h) { return el('th', {}, h); }))));
+    host.appendChild(el('tbody', {}, rows.length ? rows.map(function (r) {
+      return el('tr', { style: 'cursor:default' }, r.map(function (c, i) { return el('td', { 'data-k': i ? head[i] : null, class: i ? '' : 'cell-name' }, c); }));
+    }) : el('tr', {}, el('td', { colspan: String(head.length), class: 'empty' }, 'Tiada data.'))));
+  }
+
+  function renderAnalytics(d) {
+    $('anFrom').value = d.period.from; $('anTo').value = d.period.to;
+    anState.from = d.period.from; anState.to = d.period.to;
+    var t = $('anTotals'); t.innerHTML = '';
+    [[d.totals.reports, 'Jumlah laporan'], [d.totals.injury, 'Kecederaan'], [d.totals.health, 'Kesihatan'], [d.totals.serious, 'Serius', d.totals.serious ? 'alert' : ''],
+      [d.repeatedNow.length, 'Kecederaan berulang (kini)', d.repeatedNow.length ? 'warn' : '']]
+      .forEach(function (x) { t.appendChild(el('div', { class: 'stat ' + (x[2] || '') }, [el('div', { class: 'v' }, String(x[0])), el('div', { class: 'k' }, x[1])])); });
+
+    table($('anBranchTable'), ['Cawangan', 'Laporan', 'Kecederaan', 'Kesihatan', 'Serius', 'Di taska', 'Enrolmen', 'Per 100 kanak-kanak'],
+      d.byBranch.map(function (b) {
+        return [b.name, String(b.total), String(b.injury), String(b.health), String(b.serious), String(b.atTaska), b.enrolment ? String(b.enrolment) : '—', b.per100 != null ? String(b.per100) : '—'];
+      }));
+    UI.columns($('anMonth'), d.byMonth, SERIES, { label: 'Laporan mengikut bulan' });
+    UI.hbar($('anCategory'), opts('REPORT_CATEGORY', d.byCategory));
+    UI.hbar($('anOrigin'), opts('INJURY_ORIGIN', d.byOrigin), { empty: 'Tiada laporan kecederaan.' });
+    UI.hbar($('anBody'), opts('BODY_PART', d.byBodyPart), { empty: 'Tiada laporan kecederaan.' });
+    UI.hbar($('anSeverity'), opts('SEVERITY', d.bySeverity), { empty: 'Tiada laporan kecederaan.' });
+    UI.hbar($('anCause'), opts('INCIDENT_CAUSE', d.byCause), { empty: 'Tiada laporan kecederaan.' });
+    UI.hbar($('anTime'), d.byTime.map(function (b) { return { label: b.label, value: b.count }; }));
+    var rh = $('anRepeated'); rh.innerHTML = '';
+    if (!d.repeatedInPeriod.length) rh.appendChild(el('p', { class: 'empty' }, 'Tiada kanak-kanak dengan 2 atau lebih kecederaan dalam tempoh ini.'));
+    else rh.appendChild(el('ul', { class: 'mini-list' }, d.repeatedInPeriod.map(function (s) {
+      return el('li', { tabindex: '0', role: 'button', onclick: function () { openStudent(s.studentId); } }, [
+        el('div', { class: 'who' }, [el('b', {}, s.studentName), el('span', {}, s.branchId + (s.serious ? ' · ' + s.serious + ' serius' : ''))]),
+        el('span', { class: 'badge b-neutral' }, s.count + ' kecederaan')
+      ]);
+    })));
+    table($('anEduTable'), ['Pendidik', 'Laporan', 'Kecederaan', 'Serius', 'Cawangan'],
+      d.byEducator.map(function (e) { return [e.name, String(e.total), String(e.injury), String(e.serious), e.branches]; }));
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 8: Monthly reports and exports
+  // ---------------------------------------------------------------------------
+  function bindReports() {
+    var bs = $('rpBranch');
+    bs.appendChild(new Option('Semua cawangan', 'ALL'));
+    boot.branches.forEach(function (b) { bs.appendChild(new Option(b.name, b.id)); });
+    $('rpMonth').value = boot.limits.today.slice(0, 7);
+    $('rpMonth').max = boot.limits.today.slice(0, 7);
+    $('btnPdf').addEventListener('click', function () { makeFile('monthlyPdf', 'PDF'); });
+    $('btnXlsx').addEventListener('click', function () { makeFile('exportExcel', 'Excel'); });
+    $('rfExport').addEventListener('click', function () {
+      var b = $('rfExport');
+      b.disabled = true; b.textContent = 'Menyediakan…';
+      api('exportExcel', { filters: recState }).then(function (f) {
+        UI.download(f);
+        UI.toast(f.reports + ' laporan dieksport.');
+      }).catch(function () {}).then(function () { b.disabled = false; b.textContent = 'Eksport Excel'; });
+    });
+  }
+
+  function makeFile(action, label) {
+    var month = $('rpMonth').value;
+    var host = $('rpResult');
+    var f = document.querySelector('#view-reports .field[data-field="month"]');
+    f.classList.toggle('invalid', !month);
+    if (!month) { f.querySelector('.error-msg').textContent = 'Sila pilih bulan.'; return; }
+    ['btnPdf', 'btnXlsx'].forEach(function (id) { $(id).disabled = true; });
+    host.innerHTML = '';
+    host.appendChild(el('p', { class: 'empty' }, 'Menyediakan ' + label + '… (boleh mengambil masa sehingga 30 saat)'));
+    api(action, { month: month, branchId: $('rpBranch').value }).then(function (file) {
+      host.innerHTML = '';
+      host.appendChild(el('p', {}, label + ' siap: ' + file.reports + ' laporan. Jika muat turun tidak bermula, tekan pautan ini:'));
+      host.appendChild(UI.download(file));
+    }).catch(function () { host.innerHTML = ''; })
+      .then(function () { ['btnPdf', 'btnXlsx'].forEach(function (id) { $(id).disabled = false; }); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // PAGE 5: Incident details + review workflow
+  // ---------------------------------------------------------------------------
+  function openDetail(reportId, from) {
+    current.detailFrom = from || 'records';
+    go('detail');
+    $('detailTitle').textContent = reportId;
+    $('detailBadges').innerHTML = '';
+    loading($('detailBody'));
+    api('getIncident', { reportId: reportId }).then(renderDetail).catch(function () {});
+  }
+
+  function section(title, rows) {
+    var dl = el('dl', { class: 'dl' });
+    rows.forEach(function (r) {
+      if (r[1] == null || r[1] === '') return;
+      dl.appendChild(el('dt', {}, r[0]));
+      dl.appendChild(el('dd', {}, r[1]));
+    });
+    return el('section', { class: 'card panel' }, [el('h2', { class: 'panel-title', style: 'margin-bottom:10px' }, title), dl]);
+  }
+
+  function renderDetail(d) {
+    current.detail = d;
+    $('detailTitle').textContent = d.student.name;
+    var bh = $('detailBadges'); bh.innerHTML = '';
+    bh.appendChild(el('span', { class: 'badge b-neutral mono' }, d.reportId));
+    bh.appendChild(badge('MANAGEMENT_STATUS', d.management.status));
+    if (d.injury.severity) bh.appendChild(badge('SEVERITY', d.injury.severity));
+
+    var body = $('detailBody'); body.innerHTML = '';
+    var injury = d.category === 'INJURY' || d.category === 'BOTH';
+    var health = d.category === 'HEALTH' || d.category === 'BOTH';
+
+    body.appendChild(section('Maklumat laporan', [
+      ['Kanak-kanak', d.student.name + (d.student.cls ? ' · ' + d.student.cls : '')],
+      ['Cawangan', d.branch.name + ' (' + d.branch.id + ')'],
+      ['Tarikh kejadian', fmtDate(d.incidentDate)],
+      ['Jenis laporan', label('REPORT_CATEGORY', d.category)],
+      ['Dihantar', fmtDateTime(d.submittedAt)]
+    ]));
+
+    if (injury) {
+      var parts = d.injury.bodyParts.map(function (b) { return label('BODY_PART', b); }).join(', ');
+      var inj = section('Kecederaan', [
+        ['Asal', label('INJURY_ORIGIN', d.injury.origin)],
+        ['Punca', label('INCIDENT_CAUSE', d.injury.cause) + (d.injury.causeOther ? ': ' + d.injury.causeOther : '')],
+        ['Bahagian badan', parts + (d.injury.bodyPartOther ? ' (' + d.injury.bodyPartOther + ')' : '')],
+        ['Keterukan', label('SEVERITY', d.injury.severity)],
+        ['Masa', d.injury.time],
+        ['Penerangan', d.injury.description]
+      ]);
+      var strip = el('div', { class: 'photo-strip', style: 'margin-top:12px' });
+      for (var i = 0; i < d.photoCount; i++) strip.appendChild(photoSlot(d.reportId, i));
+      inj.appendChild(el('h3', { class: 'panel-title', style: 'margin-top:14px' }, 'Gambar bukti (' + d.photoCount + ')'));
+      inj.appendChild(d.photoCount ? strip : el('p', { class: 'empty' }, 'Tiada gambar.'));
+      body.appendChild(inj);
+    }
+    if (health) {
+      body.appendChild(section('Kesihatan', [
+        ['Masalah', d.health.problem], ['Simptom', d.health.symptoms], ['Masa dikesan', d.health.time]
+      ]));
+    }
+    body.appendChild(section('Tindakan', [
+      ['Tindakan', d.action.taken], ['Masa tindakan', d.action.time], ['Pendidik', d.action.educator],
+      ['Pelapor', d.reporter.name], ['Akaun pelapor', d.reporter.email]
+    ]));
+
+    // Branch supervisor (PENYELIA): check and parent notification.
+    var sv = d.supervisor || {};
+    var supSec = section('Penyelia & ibu bapa', [
+      ['Status', label('SUPERVISOR_STATUS', sv.status)],
+      ['Disemak oleh', sv.by ? sv.by + ' · ' + fmtDateTime(sv.at) : '—'],
+      ['Catatan penyelia', sv.remarks],
+      ['Ibu bapa dimaklumkan', sv.parentNotified === 'YES' ? 'Ya, ' + sv.parentTime : 'Belum'],
+      ['Mesej dihantar', sv.message]
+    ]);
+    if (sv.evidenceCount) {
+      var evStrip = el('div', { class: 'photo-strip', style: 'margin-top:12px' });
+      for (var k = 0; k < sv.evidenceCount; k++) evStrip.appendChild(evidenceSlot(d.reportId, k));
+      supSec.appendChild(el('h3', { class: 'panel-title', style: 'margin-top:14px' }, 'Screenshot perbualan (' + sv.evidenceCount + ')'));
+      supSec.appendChild(evStrip);
+    }
+    body.appendChild(supSec);
+
+    renderMgmtPanel(d);
+    renderTimeline($('detailFollowUps'), d.followUps.map(function (f) {
+      return { t: fmtDate(f.actionDate) + ' · ' + f.actionBy + ' · ' + label('FOLLOW_UP_STATUS', f.status), body: f.description + (f.remarks ? '\n' + f.remarks : '') };
+    }), 'Belum ada tindakan susulan.');
+    renderTimeline($('detailHistory'), d.history.map(function (h) {
+      return { t: fmtDateTime(h.at) + ' · ' + h.by, body: h.action + (h.description ? ': ' + h.description : '') };
+    }), 'Tiada rekod.');
+
+    $('followUpForm').hidden = d.management.status === 'CLOSED';
+    $('cfReason').value = '';
+    renderCorrectionInput(d);
+    renderDeleteState(d);
+    $('fuDate').value = boot.limits.today; $('fuDate').max = boot.limits.today;
+    $('fuBy').value = boot.user.name || '';
+    $('fuDesc').value = ''; $('fuRemarks').value = ''; $('mRemark').value = '';
+    $('fuStatus').value = d.management.followUp === 'NOT_REQUIRED' ? 'PENDING' : (d.management.followUp === 'PENDING' ? 'IN_PROGRESS' : d.management.followUp);
+  }
+
+  function photoSlot(reportId, i) {
+    var slot = el('button', { type: 'button', class: 'photo-slot', 'aria-label': 'Papar gambar ' + (i + 1) }, 'Papar gambar ' + (i + 1));
+    slot.addEventListener('click', function () {
+      if (slot.dataset.src) { lightbox(slot.dataset.src); return; }
+      slot.textContent = 'Memuatkan…';
+      api('getIncidentPhoto', { reportId: reportId, index: i }).then(function (p) {
+        slot.dataset.src = p.dataUrl;
+        slot.textContent = '';
+        slot.appendChild(el('img', { src: p.dataUrl, alt: 'Gambar bukti ' + (i + 1) }));
+      }).catch(function () { slot.textContent = 'Gagal dimuatkan'; });
+    });
+    return slot;
+  }
+
+  function evidenceSlot(reportId, i) {
+    var slot = el('button', { type: 'button', class: 'photo-slot' }, 'Papar screenshot ' + (i + 1));
+    slot.addEventListener('click', function () {
+      if (slot.dataset.src) { lightbox(slot.dataset.src); return; }
+      slot.textContent = 'Memuatkan…';
+      api('getParentEvidence', { reportId: reportId, index: i }).then(function (p) {
+        slot.dataset.src = p.dataUrl; slot.textContent = '';
+        slot.appendChild(el('img', { src: p.dataUrl, alt: 'Screenshot ' + (i + 1) }));
+      }).catch(function () { slot.textContent = 'Gagal dimuatkan'; });
+    });
+    return slot;
+  }
+
+  function lightbox(src) {
+    var box = el('div', { class: 'lightbox', role: 'dialog', 'aria-label': 'Gambar' }, [
+      el('img', { src: src, alt: 'Gambar bukti' }),
+      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function () { box.remove(); } }, 'Tutup ✕')
+    ]);
+    box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+    document.body.appendChild(box);
+  }
+
+  function renderMgmtPanel(d) {
+    var m = d.management;
+    var kv = $('detailMgmt'); kv.innerHTML = '';
+    [['Status', label('MANAGEMENT_STATUS', m.status)], ['Susulan', label('FOLLOW_UP_STATUS', m.followUp)],
+      ['Disemak oleh', m.reviewedBy || '—'], ['Disemak pada', fmtDateTime(m.reviewedAt)]].forEach(function (r) {
+      kv.appendChild(el('span', {}, r[0])); kv.appendChild(el('span', {}, r[1]));
+    });
+    if (m.remarks) kv.appendChild(el('div', { class: 'remarks-log' }, m.remarks));
+
+    var actions = $('statusActions'); actions.innerHTML = '';
+    var defs = [
+      ['REVIEWED', 'Tanda telah disemak', 'btn-blue'],
+      ['REQUIRES_ACTION', 'Perlu tindakan', 'btn-warn'],
+      ['CLOSED', 'Tutup laporan', 'btn-dark'],
+      ['PENDING_REVIEW', 'Buka semula', 'btn-ghost']
+    ];
+    defs.forEach(function (a) {
+      if (a[0] === m.status) return;
+      if (a[0] === 'PENDING_REVIEW' && m.status !== 'CLOSED') return;
+      actions.appendChild(el('button', { type: 'button', class: 'btn ' + a[2], onclick: function () { doReview(a[0]); } }, a[1]));
+    });
+  }
+
+  function renderTimeline(host, items, emptyText) {
+    host.innerHTML = '';
+    if (!items.length) { host.appendChild(el('li', {}, el('span', { class: 't' }, emptyText))); return; }
+    items.forEach(function (i) { host.appendChild(el('li', {}, [el('div', { class: 't' }, i.t), el('div', { style: 'white-space:pre-wrap' }, i.body)])); });
+  }
+
+  function busy(on) {
+    document.querySelectorAll('#view-detail .detail-side button').forEach(function (b) { b.disabled = on; });
+  }
+
+  function clearErrors() { document.querySelectorAll('#view-detail .field.invalid').forEach(function (f) { f.classList.remove('invalid'); }); }
+  function showFieldErrors(fields) {
+    Object.keys(fields || {}).forEach(function (k) {
+      var f = document.querySelector('#view-detail .field[data-field="' + k + '"]');
+      if (f) { f.classList.add('invalid'); f.querySelector('.error-msg').textContent = fields[k]; }
+    });
+  }
+
+  function doReview(status) {
+    if (status === 'CLOSED' && !confirmInline('Tutup laporan ini? Laporan boleh dibuka semula kemudian.')) return;
+    write('reviewIncident', { status: status, remark: $('mRemark').value }, 'Status dikemas kini.');
+  }
+
+  /** Non-blocking confirm: first click arms, second click (within 5 s) confirms. */
+  var armed = null;
+  function confirmInline(msg) {
+    if (armed && Date.now() - armed < 5000) { armed = null; return true; }
+    armed = Date.now();
+    UI.toast(msg + ' Tekan sekali lagi untuk mengesahkan.');
+    return false;
+  }
+
+  function write(action, payload, okMsg) {
+    clearErrors();
+    payload.reportId = current.detail.reportId;
+    payload.lastUpdated = current.detail.lastUpdated;
+    busy(true);
+    api(action, payload).then(function (d) {
+      busy(false);
+      renderDetail(d);
+      UI.toast(okMsg);
+    }).catch(function (err) {
+      busy(false);
+      if (err && err.fields) showFieldErrors(err.fields);
+    });
+  }
+
+  // Correction form: the value input changes with the chosen field's type.
+  var CURRENT_VALUE = {
+    Incident_Date: function (d) { return d.incidentDate; }, Injury_Origin: function (d) { return d.injury.origin; },
+    Incident_Cause: function (d) { return d.injury.cause; }, Incident_Cause_Other: function (d) { return d.injury.causeOther; },
+    Body_Part: function (d) { return d.injury.bodyParts.join(','); }, Body_Part_Other: function (d) { return d.injury.bodyPartOther; },
+    Severity: function (d) { return d.injury.severity; }, Incident_Time: function (d) { return d.injury.time; },
+    Injury_Description: function (d) { return d.injury.description; }, Health_Problem: function (d) { return d.health.problem; },
+    Symptoms_Observed: function (d) { return d.health.symptoms; }, Symptom_Time: function (d) { return d.health.time; },
+    Action_Taken: function (d) { return d.action.taken; }, Action_Time: function (d) { return d.action.time; },
+    Educator_Name: function (d) { return d.action.educator; }, Parent_Notified: function (d) { return d.parent.notified; },
+    Parent_Notification_Time: function (d) { return d.parent.time; }
+  };
+
+  function renderCorrectionInput(d) {
+    var def = (boot.correctable || []).find(function (f) { return f.field === $('cfField').value; });
+    var host = $('cfValueHost'); host.innerHTML = '';
+    if (!def || !d) return;
+    var cur = String((CURRENT_VALUE[def.field] || function () { return ''; })(d) || '');
+    var input;
+    if (def.type === 'option' || def.type === 'yesno') {
+      input = el('select', { class: 'select input-sm', id: 'cfValue' });
+      var list = def.type === 'yesno' ? [{ code: 'YES', label: 'Ya' }, { code: 'NO', label: 'Tidak' }] : (labels[def.group] || []);
+      list.forEach(function (o) { input.appendChild(new Option(def.type === 'yesno' ? o.label : label(def.group, o.code), o.code)); });
+      input.value = cur;
+    } else if (def.type === 'options') {
+      input = el('div', { class: 'chips', id: 'cfValue' });
+      var chosen = cur.split(',').filter(String);
+      (labels[def.group] || []).forEach(function (o) {
+        var b = el('button', { type: 'button', class: 'chip chip-sm', role: 'checkbox', 'aria-checked': chosen.indexOf(o.code) !== -1 ? 'true' : 'false', dataset: { code: o.code } }, label(def.group, o.code));
+        b.addEventListener('click', function () { b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); });
+        input.appendChild(b);
+      });
+    } else if (def.type === 'date') {
+      input = el('input', { type: 'date', class: 'input input-sm', id: 'cfValue', max: boot.limits.today, value: cur });
+    } else if (def.type === 'time') {
+      input = el('input', { type: 'time', class: 'input input-sm', id: 'cfValue', value: cur });
+    } else {
+      input = el('textarea', { class: 'textarea', id: 'cfValue', maxlength: '2000' });
+      input.value = cur;
+    }
+    host.appendChild(input);
+  }
+
+  function correctionValue() {
+    var def = (boot.correctable || []).find(function (f) { return f.field === $('cfField').value; });
+    var input = $('cfValue');
+    if (def.type === 'options') {
+      return Array.prototype.map.call(input.querySelectorAll('[aria-checked="true"]'), function (b) { return b.dataset.code; });
+    }
+    return input.value;
+  }
+
+  function renderDeleteState(d) {
+    var deleted = !!d.deleted;
+    $('deletePanel').hidden = deleted || !(boot.features && boot.features.canDelete);
+    $('delReason').value = '';
+    ['statusActions', 'btnAddRemark', 'followUpForm', 'correctPanel'].forEach(function (id) { var n = $(id); if (n && deleted) n.hidden = true; });
+    if (!deleted) { $('correctPanel').hidden = false; $('btnAddRemark').hidden = false; $('statusActions').hidden = false; return; }
+    var banner = el('div', { class: 'notice notice-warn' }, [
+      el('div', {}, [el('b', {}, 'Laporan ini telah dipadam. '),
+        'Oleh ' + d.deleted.by + ' pada ' + fmtDateTime(d.deleted.at) + '. Sebab: ' + d.deleted.reason]),
+      boot.features.superAdmin ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function () {
+        api('restoreIncident', { reportId: d.reportId }).then(function (r) { renderDetail(r); UI.toast('Laporan dipulihkan.'); }).catch(function () {});
+      } }, 'Pulihkan laporan') : null
+    ]);
+    $('detailBody').insertBefore(banner, $('detailBody').firstChild);
+  }
+
+  function bindDetail() {
+    $('btnDelete').addEventListener('click', function () {
+      var reason = $('delReason').value.trim();
+      var f = document.querySelector('#deletePanel .field');
+      f.classList.toggle('invalid', reason.length < 5);
+      if (reason.length < 5) { f.querySelector('.error-msg').textContent = 'Sila nyatakan sebab (sekurang-kurangnya 5 aksara).'; return; }
+      if (!confirmInline('Padam laporan ini?')) return;
+      busy(true);
+      api('deleteIncident', { reportId: current.detail.reportId, reason: reason, lastUpdated: current.detail.lastUpdated })
+        .then(function () { busy(false); UI.toast('Laporan dipadam.'); go('records'); loadRecords(); })
+        .catch(function (err) { busy(false); if (err && err.fields) showFieldErrors(err.fields); });
+    });
+    var cf = $('cfField');
+    (boot.correctable || []).forEach(function (f) { cf.appendChild(new Option(f.label, f.field)); });
+    cf.addEventListener('change', function () { renderCorrectionInput(current.detail); });
+    $('correctForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      write('correctIncident', { field: cf.value, value: correctionValue(), reason: $('cfReason').value }, 'Pembetulan disimpan dan direkodkan.');
+    });
+    $('detailBack').addEventListener('click', function () {
+      if (current.detailFrom === 'dash') { go('dash'); loadDash(); }
+      else if (current.detailFrom === 'student') { go('student'); if (current.detail) openStudent(current.detail.student.id); }
+      else { go('records'); loadRecords(); }
+    });
+    $('btnAddRemark').addEventListener('click', function () { write('addRemark', { remark: $('mRemark').value }, 'Catatan ditambah.'); });
+    fillSelect($('fuStatus'), 'FOLLOW_UP_STATUS');
+    $('followUpForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      write('addFollowUp', {
+        actionDate: $('fuDate').value, status: $('fuStatus').value, actionBy: $('fuBy').value,
+        description: $('fuDesc').value, remarks: $('fuRemarks').value
+      }, 'Tindakan susulan disimpan.');
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  function fillSelect(sel, group, allLabel) {
+    sel.innerHTML = '';
+    if (allLabel) sel.appendChild(new Option(allLabel, ''));
+    (labels[group] || []).forEach(function (o) { sel.appendChild(new Option(label(group, o.code), o.code)); });
+  }
+  function addDays(ymd, n) {
+    var p = ymd.split('-').map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10);
+  }
+
+  function init(b) {
+    boot = b;
+    labels = b.options;
+    document.querySelectorAll('.mnav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.dataset.view;
+        if (v === 'home') { go('home'); loadHome(); }
+        else if (v === 'records') { go('records'); loadRecords(); }
+        else if (v === 'student') { go('student'); $('shQ').focus(); }
+        else if (v === 'analytics') { go('analytics'); loadAnalytics(); }
+        else if (v === 'reports') { go('reports'); }
+        else if (v === 'admin') { go('admin'); if (window.AdminUI) window.AdminUI.open(); }
+        else go('form');
+      });
+    });
+    document.querySelectorAll('#rankTabs .chip').forEach(function (b) {
+      b.addEventListener('click', function () { rankTab = b.dataset.rank; renderRanking(); });
+    });
+    bindStudent();
+    bindAnalytics();
+    bindReports();
+    document.querySelectorAll('[data-back="home"]').forEach(function (btn) { btn.addEventListener('click', function () { go('home'); loadHome(); }); });
+    bindDashFilters();
+    bindRecordFilters();
+    bindDetail();
+    if (b.features && b.features.superAdmin && window.AdminUI) { $('navAdmin').hidden = false; window.AdminUI.init(b); }
+    go('home');
+    loadHome();
+  }
+
+  function refresh() {
+    if (current.view === 'records') loadRecords();
+    else if (current.view === 'dash') loadDash();
+    else if (current.view === 'analytics') loadAnalytics();
+    else if (current.view === 'student') { /* keep the current search */ }
+    else if (current.view === 'admin') { if (window.AdminUI) window.AdminUI.open(); }
+    else if (current.view === 'detail' && current.detail) openDetail(current.detail.reportId, current.detailFrom);
+    else { go('home'); loadHome(); }
+  }
+
+  return { init: init, refresh: refresh };
+})();
+</script>
+
+  <script>
+/* SupervisorScripts.html — PENYELIA: check teacher reports, generate the
+ * parent message, record that the parent was informed (with screenshots).
+ * User text is only ever inserted as text (UI.el / value), never as HTML. */
+window.Sup = (function () {
+  'use strict';
+  var $ = UI.$, el = UI.el;
+  var boot, labels = {}, tab = 'PENDING', detail = null, shots = [];
+
+  function api(action, payload) {
+    return App.callApi(action, payload).then(function (res) {
+      if (!res.ok) {
+        UI.toast(res.error.message, true);
+        if (res.error.code === 'CONFLICT' && detail) openReport(detail.reportId);
+        throw res.error;
+      }
+      return res.data;
+    });
+  }
+  function label(group, code) {
+    var o = (labels[group] || []).find(function (x) { return x.code === code; });
+    return o ? o.label.replace(/\s*\(.*\)$/, '') : (code || '—');
+  }
+  function fmtDate(s) { if (!s) return '—'; var p = String(s).slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : s; }
+  function fmtDT(s) { return s ? fmtDate(s) + (String(s).length > 10 ? ' ' + String(s).slice(11, 16) : '') : '—'; }
+  function badge(group, code) { return el('span', { class: 'badge b-' + code }, label(group, code)); }
+  function nowHHMM() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+  // ---------------------------------------------------------------------------
+  // Lists
+  // ---------------------------------------------------------------------------
+  function loadList() {
+    $('supDetailView').hidden = true;
+    $('supListView').hidden = false;
+    var host = $('supList');
+    host.innerHTML = '';
+    host.appendChild(el('p', { class: 'empty' }, 'Memuatkan…'));
+    api('supervisorQueue', { status: tab }).then(function (d) {
+      ['PENDING', 'CHECKED', 'PARENT_INFORMED'].forEach(function (k) { $('supCount' + k).textContent = d.counts[k] || 0; });
+      host.innerHTML = '';
+      if (!d.rows.length) {
+        host.appendChild(el('p', { class: 'empty' }, tab === 'PENDING' ? 'Tiada laporan baharu untuk disemak. Alhamdulillah.'
+          : tab === 'CHECKED' ? 'Semua ibu bapa telah dimaklumkan.' : 'Tiada rekod dalam 30 hari.'));
+        return;
+      }
+      host.appendChild(el('ul', { class: 'mini-list' }, d.rows.map(function (r) {
+        return el('li', { tabindex: '0', role: 'button', onclick: function () { openReport(r.reportId); },
+          onkeydown: function (e) { if (e.key === 'Enter') openReport(r.reportId); } }, [
+          el('div', { class: 'who' }, [el('b', {}, r.studentName),
+            el('span', {}, r.branchId + ' · ' + fmtDate(r.incidentDate) + ' · ' + label('REPORT_CATEGORY', r.category) + ' · ' + r.reporterName)]),
+          r.severity ? badge('SEVERITY', r.severity) : null
+        ]);
+      })));
+    }).catch(function () {});
+  }
+
+  function setTab(t) {
+    tab = t;
+    document.querySelectorAll('#screen-supervisor .mnav-btn').forEach(function (b) {
+      if (b.dataset.sup === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    loadList();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Report
+  // ---------------------------------------------------------------------------
+  function openReport(reportId) {
+    $('supListView').hidden = true;
+    $('supDetailView').hidden = false;
+    $('supTitle').textContent = 'Memuatkan…';
+    $('supBody').innerHTML = '';
+    window.scrollTo(0, 0);
+    api('getIncident', { reportId: reportId }).then(render).catch(function () {});
+  }
+
+  function dl(title, rows) {
+    var list = el('dl', { class: 'dl' });
+    rows.forEach(function (r) { if (r[1] == null || r[1] === '') return; list.appendChild(el('dt', {}, r[0])); list.appendChild(el('dd', {}, r[1])); });
+    return el('section', { class: 'card panel' }, [el('h2', { class: 'panel-title', style: 'margin-bottom:10px' }, title), list]);
+  }
+
+  function render(d) {
+    detail = d;
+    var s = d.supervisor;
+    $('supTitle').textContent = d.student.name;
+    var b = $('supBadges'); b.innerHTML = '';
+    b.appendChild(el('span', { class: 'badge b-neutral mono' }, d.reportId));
+    b.appendChild(el('span', { class: 'badge ' + (s.status === 'PARENT_INFORMED' ? 'b-REVIEWED' : 'b-PENDING_REVIEW') }, label('SUPERVISOR_STATUS', s.status)));
+    if (d.injury.severity) b.appendChild(badge('SEVERITY', d.injury.severity));
+
+    var body = $('supBody'); body.innerHTML = '';
+    var injury = d.category === 'INJURY' || d.category === 'BOTH';
+    var health = d.category === 'HEALTH' || d.category === 'BOTH';
+    body.appendChild(dl('Maklumat laporan', [
+      ['Kanak-kanak', d.student.name + (d.student.cls ? ' · ' + d.student.cls : '')],
+      ['Cawangan', d.branch.name], ['Tarikh kejadian', fmtDate(d.incidentDate)],
+      ['Jenis', label('REPORT_CATEGORY', d.category)], ['Pendidik / pelapor', d.action.educator], ['Dihantar', fmtDT(d.submittedAt)]
+    ]));
+    if (injury) {
+      var sec = dl('Kecederaan', [
+        ['Asal', label('INJURY_ORIGIN', d.injury.origin)],
+        ['Punca', label('INCIDENT_CAUSE', d.injury.cause) + (d.injury.causeOther ? ': ' + d.injury.causeOther : '')],
+        ['Bahagian badan', d.injury.bodyParts.map(function (x) { return label('BODY_PART', x); }).join(', ') + (d.injury.bodyPartOther ? ' (' + d.injury.bodyPartOther + ')' : '')],
+        ['Keterukan', label('SEVERITY', d.injury.severity)], ['Masa', d.injury.time], ['Penerangan', d.injury.description]
+      ]);
+      var strip = el('div', { class: 'photo-strip', style: 'margin-top:10px' });
+      for (var i = 0; i < d.photoCount; i++) strip.appendChild(imgSlot('getIncidentPhoto', d.reportId, i, 'Gambar kecederaan ' + (i + 1)));
+      sec.appendChild(strip);
+      body.appendChild(sec);
+    }
+    if (health) body.appendChild(dl('Kesihatan', [['Masalah', d.health.problem], ['Simptom', d.health.symptoms], ['Masa dikesan', d.health.time]]));
+    body.appendChild(dl('Tindakan', [['Tindakan diambil', d.action.taken], ['Masa tindakan', d.action.time]]));
+
+    // 1. Check
+    var ci = $('supCheckInfo'); ci.innerHTML = '';
+    [['Status', label('SUPERVISOR_STATUS', s.status)], ['Disemak oleh', s.by || '—'], ['Pada', fmtDT(s.at)]]
+      .forEach(function (r) { ci.appendChild(el('span', {}, r[0])); ci.appendChild(el('span', {}, r[1])); });
+    if (s.remarks) ci.appendChild(el('div', { class: 'remarks-log' }, s.remarks));
+    $('supRemark').value = '';
+    $('supCheckBtn').textContent = s.status === 'PENDING' ? 'Tanda telah disemak' : 'Tambah catatan';
+
+    // 2. Message
+    $('supMessage').value = s.message || buildMessage(d);
+    updateWhatsApp();
+
+    // 3. Parent informed
+    var ii = $('supInformedInfo'); ii.innerHTML = '';
+    if (s.parentNotified === 'YES') {
+      [['Dimaklumkan', fmtDT(s.parentTime.replace(' ', 'T'))], ['Screenshot', String(s.evidenceCount)]]
+        .forEach(function (r) { ii.appendChild(el('span', {}, r[0])); ii.appendChild(el('span', {}, r[1])); });
+    }
+    var ev = $('supEvidence'); ev.innerHTML = '';
+    for (var j = 0; j < s.evidenceCount; j++) ev.appendChild(imgSlot('getParentEvidence', d.reportId, j, 'Screenshot ' + (j + 1)));
+    $('supDate').value = boot.limits.today; $('supDate').max = boot.limits.today;
+    $('supTime').value = nowHHMM();
+    shots = []; renderShots();
+    $('supDelReason').value = '';
+    $('supInformBtn').textContent = s.parentNotified === 'YES' ? 'Tambah screenshot' : 'Simpan: ibu bapa telah dimaklumkan';
+    clearErrors();
+  }
+
+  function imgSlot(action, reportId, i, text) {
+    var slot = el('button', { type: 'button', class: 'photo-slot' }, 'Papar ' + text.toLowerCase());
+    slot.addEventListener('click', function () {
+      if (slot.dataset.loaded) return;
+      slot.textContent = 'Memuatkan…';
+      api(action, { reportId: reportId, index: i }).then(function (p) {
+        slot.dataset.loaded = '1'; slot.textContent = '';
+        slot.appendChild(el('img', { src: p.dataUrl, alt: text }));
+      }).catch(function () { slot.textContent = 'Gagal dimuatkan'; });
+    });
+    return slot;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Parent message
+  // ---------------------------------------------------------------------------
+  function titleCase(s) {
+    return String(s || '').toLowerCase().replace(/(^|[\s'-])([a-z])/g, function (m, a, c) { return a + c.toUpperCase(); })
+      .replace(/\b(Bin|Binti|Bt|Bte)\b/g, function (w) { return w.toLowerCase(); });
+  }
+  function lower(group, code) { return label(group, code).toLowerCase(); }
+
+  /** Polite Malay message built from the report. The supervisor can edit it. */
+  function buildMessage(d) {
+    var name = titleCase(d.student.name);
+    var first = name.split(' ')[0];
+    var date = fmtDate(d.incidentDate);
+    var lines = ['Assalamualaikum dan salam sejahtera Tuan/Puan,', '',
+      'Kami dari Taska Ummu Yasir (' + d.branch.name + ') ingin memaklumkan tentang anak Tuan/Puan, *' + name + '*.', ''];
+    var injury = d.category === 'INJURY' || d.category === 'BOTH';
+    var health = d.category === 'HEALTH' || d.category === 'BOTH';
+    if (injury) {
+      var parts = d.injury.bodyParts.map(function (x) { return x === 'OTHER' ? (d.injury.bodyPartOther || 'lain-lain') : lower('BODY_PART', x); }).join(', ');
+      if (d.injury.origin === 'FROM_HOME') {
+        lines.push('Pada ' + date + ', kami mendapati terdapat kesan kecederaan (' + lower('SEVERITY', d.injury.severity) + ') pada bahagian ' + parts +
+          ' ' + first + ' ketika berada di taska. Kecederaan ini dipercayai berlaku sebelum ' + first + ' tiba di taska.');
+      } else {
+        lines.push('Pada ' + date + (d.injury.time ? ', sekitar jam ' + d.injury.time : '') + ', ' + first + ' mengalami kecederaan ' +
+          lower('SEVERITY', d.injury.severity) + ' pada bahagian ' + parts + '.');
+      }
+      if (d.injury.description) lines.push('Butiran: ' + d.injury.description);
+      lines.push('');
+    }
+    if (health) {
+      lines.push('Pada ' + date + (d.health.time ? ', sekitar jam ' + d.health.time : '') + ', ' + first +
+        ' menunjukkan tanda masalah kesihatan: ' + d.health.problem + (d.health.symptoms ? '. Simptom: ' + d.health.symptoms : '') + '.');
+      lines.push('');
+    }
+    if (d.action.taken) lines.push('Tindakan yang telah diambil: ' + d.action.taken + (d.action.time ? ' (jam ' + d.action.time + ')' : '') + '.', '');
+    if (d.injury.origin === 'FROM_HOME') lines.push('Mohon Tuan/Puan maklumkan kepada kami punca kecederaan ini supaya kami dapat memantau ' + first + ' dengan lebih baik.', '');
+    if (d.injury.severity === 'SERIOUS') lines.push('Kami amat menghargai jika Tuan/Puan dapat menghubungi kami secepat mungkin.', '');
+    lines.push('Kami akan terus memantau keadaan ' + first + '. Sekiranya ada sebarang pertanyaan, sila hubungi kami.', '',
+      'Terima kasih.', boot.user.name || '', 'Penyelia, Taska Ummu Yasir ' + d.branch.name);
+    return lines.join('\n');
+  }
+
+  function updateWhatsApp() {
+    $('supWhatsApp').href = 'https://wa.me/?text=' + encodeURIComponent($('supMessage').value);
+  }
+
+  function copyMessage() {
+    var text = $('supMessage').value;
+    var done = function () { UI.toast('Mesej disalin. Tampal dalam WhatsApp ibu bapa.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var t = $('supMessage'); t.focus(); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { UI.toast('Tekan lama pada mesej dan pilih "Salin".', true); }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Screenshots + save
+  // ---------------------------------------------------------------------------
+  function renderShots() {
+    var g = $('supShotGrid'); g.innerHTML = '';
+    shots.forEach(function (p, i) {
+      var rm = el('button', { type: 'button', 'aria-label': 'Buang' }); rm.innerHTML = UI.icon('x', 16);
+      rm.addEventListener('click', function () { shots.splice(i, 1); renderShots(); });
+      g.appendChild(el('div', { class: 'photo-item' }, [el('img', { src: p.dataUrl, alt: 'Screenshot ' + (i + 1) }), rm]));
+    });
+  }
+
+  function onShots(e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    files.slice(0, 3 - shots.length).reduce(function (p, f) {
+      // Screenshots keep more resolution than photos so chat text stays readable.
+      return p.then(function () { return UI.compressImage(f, 2000, 0.85).then(function (img) { shots.push(img); renderShots(); }); })
+        .catch(function (err) { UI.toast(err.message, true); });
+    }, Promise.resolve());
+  }
+
+  function clearErrors() { document.querySelectorAll('#supDetailView .field.invalid').forEach(function (f) { f.classList.remove('invalid'); }); }
+  function showErrors(fields) {
+    Object.keys(fields || {}).forEach(function (k) {
+      var f = document.querySelector('#supDetailView .field[data-field="' + k + '"]');
+      if (f) { f.classList.add('invalid'); f.querySelector('.error-msg').textContent = fields[k]; }
+    });
+  }
+
+  function busy(on) { document.querySelectorAll('#supDetailView aside button').forEach(function (b) { b.disabled = on; }); }
+
+  function save(action, payload, okMsg) {
+    clearErrors();
+    payload.reportId = detail.reportId;
+    payload.lastUpdated = detail.lastUpdated;
+    busy(true);
+    api(action, payload).then(function (d) { busy(false); render(d); UI.toast(okMsg); })
+      .catch(function (err) { busy(false); if (err && err.fields) showErrors(err.fields); });
+  }
+
+  function init(b) {
+    boot = b;
+    labels = b.options;
+    $('supBranches').textContent = 'Cawangan: ' + b.branches.map(function (x) { return x.name; }).join(', ');
+    document.querySelectorAll('#screen-supervisor .mnav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.dataset.sup === 'form') { App.openForm(); return; }
+        setTab(btn.dataset.sup);
+      });
+    });
+    $('supBack').addEventListener('click', loadList);
+    $('supCheckBtn').addEventListener('click', function () {
+      save('supervisorCheck', { remark: $('supRemark').value }, 'Semakan disimpan.');
+    });
+    $('supMessage').addEventListener('input', updateWhatsApp);
+    $('supCopy').addEventListener('click', copyMessage);
+    $('supRegen').addEventListener('click', function () { $('supMessage').value = buildMessage(detail); updateWhatsApp(); });
+    $('supShotInput').addEventListener('change', onShots);
+    var armedAt = 0;
+    $('supDeleteBtn').addEventListener('click', function () {
+      clearErrors();
+      var reason = $('supDelReason').value.trim();
+      if (reason.length < 5) { showErrors({ reason: 'Sila nyatakan sebab (sekurang-kurangnya 5 aksara).' }); return; }
+      if (Date.now() - armedAt > 5000) { armedAt = Date.now(); UI.toast('Padam laporan ini? Tekan sekali lagi untuk mengesahkan.'); return; }
+      armedAt = 0;
+      busy(true);
+      api('deleteIncident', { reportId: detail.reportId, reason: reason, lastUpdated: detail.lastUpdated })
+        .then(function () { busy(false); UI.toast('Laporan dipadam.'); loadList(); })
+        .catch(function (err) { busy(false); if (err && err.fields) showErrors(err.fields); });
+    });
+    $('supInformBtn').addEventListener('click', function () {
+      save('parentInformed', {
+        message: $('supMessage').value, date: $('supDate').value, time: $('supTime').value,
+        screenshots: shots.map(function (p) { return { mimeType: p.mimeType, data: p.dataUrl.split(',')[1] }; })
+      }, 'Disimpan: ibu bapa telah dimaklumkan.');
+    });
+    setTab('PENDING');
+  }
+
+  return { init: init, refresh: loadList };
+})();
+</script>
+
+  <script>
+/* AdminScripts.html — Super Admin settings: portal users and branch PINs.
+ * The menu button is shown only when bootstrap says superAdmin; the server
+ * refuses every admin* action for any other role, so hiding is not the protection.
+ * User text is only ever inserted as text (UI.el), never as HTML. */
+window.AdminUI = (function () {
+  'use strict';
+  var $ = UI.$, el = UI.el;
+  var data = null, editing = null, form = { role: 'TEACHER', branches: [], status: 'ACTIVE' };
+  var shownPins = {};
+
+  var ROLE = {
+    SUPER_ADMIN: { label: 'Super Admin', help: 'Semua cawangan, semua fungsi, termasuk Tetapan ini dan memulihkan laporan dipadam.' },
+    MANAGEMENT: { label: 'Pengurusan', help: 'Semua cawangan: dashboard, rekod, semakan, analitik, PDF dan Excel. Tidak boleh memadam laporan.' },
+    PENYELIA: { label: 'Penyelia', help: 'Satu cawangan: semak laporan, maklumkan ibu bapa, simpan bukti, padam laporan tersilap.' },
+    TEACHER: { label: 'Guru', help: 'Hantar laporan untuk cawangan dipilih melalui portal. Kebanyakan guru guna borang PIN sahaja.' }
+  };
+  var ALL_BRANCH_ROLES = ['SUPER_ADMIN', 'MANAGEMENT'];
+
+  function api(action, payload) {
+    return App.callApi(action, payload).then(function (res) {
+      if (!res.ok) { UI.toast(res.error.message, true); throw res.error; }
+      return res.data;
+    });
+  }
+
+  /** First click arms the button for 5 s; a second click confirms. */
+  function armed(btn, prompt) {
+    if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = btn.dataset.label; return true; }
+    btn.dataset.label = btn.textContent;
+    btn.dataset.armed = '1';
+    btn.textContent = prompt;
+    setTimeout(function () { if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = btn.dataset.label; } }, 5000);
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Users
+  // ---------------------------------------------------------------------------
+  function loadUsers() {
+    var tb = $('adUsers').querySelector('tbody');
+    tb.innerHTML = '';
+    tb.appendChild(el('tr', {}, el('td', { colspan: '6', class: 'empty' }, 'Memuatkan…')));
+    return api('adminUsers', {}).then(renderUsers).catch(function () {});
+  }
+
+  function branchText(u) {
+    if (ALL_BRANCH_ROLES.indexOf(u.role) !== -1 || u.branchId === 'ALL') return 'Semua';
+    return u.branchId.split(',').join(', ');
+  }
+
+  function renderUsers(d) {
+    data = d;
+    var tb = $('adUsers').querySelector('tbody');
+    tb.innerHTML = '';
+    if (!d.users.length) tb.appendChild(el('tr', {}, el('td', { colspan: '6', class: 'empty' }, 'Tiada pengguna.')));
+    d.users.forEach(function (u) {
+      tb.appendChild(el('tr', { tabindex: '0', onclick: function () { openForm(u); }, onkeydown: function (e) { if (e.key === 'Enter') openForm(u); } }, [
+        el('td', { class: 'cell-name' }, [u.email, u.self ? el('span', { class: 'you' }, '(anda)') : null]),
+        el('td', { 'data-k': 'Nama' }, u.name || '—'),
+        el('td', { 'data-k': 'Peranan' }, (ROLE[u.role] || { label: u.role }).label),
+        el('td', { 'data-k': 'Cawangan' }, branchText(u)),
+        el('td', { class: 'cell-badge' }, el('span', { class: 'badge b-' + (u.status === 'ACTIVE' ? 'ACTIVE' : 'INACTIVE') }, u.status === 'ACTIVE' ? 'Aktif' : 'Tidak aktif')),
+        el('td', { class: 'cell-open' }, el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function (e) { e.stopPropagation(); openForm(u); } }, 'Ubah'))
+      ]));
+    });
+  }
+
+  function chipGroup(host, items, selected, multi, onPick) {
+    host.innerHTML = '';
+    items.forEach(function (it) {
+      host.appendChild(el('button', {
+        type: 'button', class: 'chip chip-sm', role: multi ? 'checkbox' : 'radio',
+        'aria-checked': selected.indexOf(it.code) !== -1 ? 'true' : 'false',
+        disabled: it.disabled || false,
+        onclick: function () { onPick(it.code); }
+      }, it.label));
+    });
+  }
+
+  function renderForm() {
+    var self = editing && editing.self;
+    chipGroup($('adRole'), Object.keys(ROLE).map(function (k) { return { code: k, label: ROLE[k].label, disabled: self }; }),
+      [form.role], false, function (c) { form.role = c; if (c === 'PENYELIA') form.branches = form.branches.slice(0, 1); $('adBranchField').classList.remove('invalid'); renderForm(); });
+    $('adRoleHelp').textContent = ROLE[form.role] ? ROLE[form.role].help : '';
+    var allBranches = ALL_BRANCH_ROLES.indexOf(form.role) !== -1;
+    $('adBranchField').hidden = allBranches;
+    var activeBranches = (data ? data.branches : []).filter(function (b) { return b.active; });
+    chipGroup($('adBranches'), activeBranches.map(function (b) { return { code: b.id, label: b.id + ' · ' + b.name }; }),
+      form.branches, form.role !== 'PENYELIA', function (c) {
+        if (form.role === 'PENYELIA') form.branches = [c];
+        else form.branches = form.branches.indexOf(c) !== -1 ? form.branches.filter(function (x) { return x !== c; }) : form.branches.concat([c]);
+        $('adBranchField').classList.remove('invalid');
+        renderForm();
+      });
+    chipGroup($('adStatus'), [{ code: 'ACTIVE', label: 'Aktif', disabled: self }, { code: 'INACTIVE', label: 'Tidak aktif (tidak boleh log masuk)', disabled: self }],
+      [form.status], false, function (c) { form.status = c; renderForm(); });
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('#adUserForm .field.invalid').forEach(function (f) { f.classList.remove('invalid'); });
+  }
+  function showErrors(fields) {
+    Object.keys(fields || {}).forEach(function (k) {
+      var f = document.querySelector('#adUserForm .field[data-field="' + k + '"]');
+      if (f) { f.classList.add('invalid'); f.querySelector('.error-msg').textContent = fields[k]; }
+    });
+  }
+
+  function openForm(u) {
+    editing = u || null;
+    clearErrors();
+    $('adFormTitle').textContent = u ? 'Ubah pengguna' : 'Tambah pengguna';
+    $('adEmail').value = u ? u.email : '';
+    $('adEmail').disabled = !!(u && u.self);
+    $('adName').value = u ? u.name : '';
+    form.role = u && ROLE[u.role] ? u.role : 'TEACHER';
+    form.branches = u && u.branchId && u.branchId !== 'ALL' ? u.branchId.split(',') : [];
+    form.status = u ? (u.status === 'ACTIVE' ? 'ACTIVE' : 'INACTIVE') : 'ACTIVE';
+    $('adRemove').hidden = !u || u.self;
+    $('adRemove').dataset.armed = '';
+    $('adRemove').textContent = 'Buang pengguna';
+    renderForm();
+    $('adUserForm').hidden = false;
+    $('adUserForm').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    (u ? $('adName') : $('adEmail')).focus();
+  }
+
+  function closeForm() { editing = null; $('adUserForm').hidden = true; }
+
+  function busy(on) { ['adSave', 'adCancel', 'adRemove', 'adNewUser'].forEach(function (id) { $(id).disabled = on; }); }
+
+  function save(e) {
+    e.preventDefault();
+    clearErrors();
+    var p = {
+      originalEmail: editing ? editing.email : '',
+      email: $('adEmail').value.trim(),
+      name: $('adName').value.trim(),
+      role: form.role,
+      branchIds: ALL_BRANCH_ROLES.indexOf(form.role) !== -1 ? [] : form.branches,
+      status: form.status
+    };
+    var local = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email)) local.email = 'E-mel tidak sah.';
+    if (!p.name) local.name = 'Sila isi nama.';
+    if (ALL_BRANCH_ROLES.indexOf(p.role) === -1 && !p.branchIds.length) local.branchIds = 'Pilih sekurang-kurangnya satu cawangan.';
+    if (Object.keys(local).length) { showErrors(local); return; }
+    var wasEdit = !!editing;
+    busy(true);
+    App.callApi('adminSaveUser', p).then(function (res) {
+      busy(false);
+      if (!res.ok) { if (res.error.fields) showErrors(res.error.fields); UI.toast(res.error.message, true); return; }
+      renderUsers(res.data);
+      closeForm();
+      UI.toast(wasEdit ? 'Pengguna dikemas kini.' : 'Pengguna ditambah. Boleh log masuk dalam masa 1 minit.');
+    });
+  }
+
+  function remove() {
+    if (!editing) return;
+    if (!armed($('adRemove'), 'Tekan sekali lagi untuk buang')) return;
+    var email = editing.email;
+    busy(true);
+    api('adminRemoveUser', { email: email }).then(function (d) {
+      busy(false); renderUsers(d); closeForm();
+      UI.toast(email + ' dibuang. Laporan lama dan log audit kekal.');
+    }).catch(function () { busy(false); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Branch PINs
+  // ---------------------------------------------------------------------------
+  function loadPins() {
+    var host = $('adPins');
+    host.innerHTML = '';
+    host.appendChild(el('p', { class: 'empty' }, 'Memuatkan…'));
+    return api('adminBranches', {}).then(renderPins).catch(function () {});
+  }
+
+  function renderPins(d) {
+    var host = $('adPins');
+    host.innerHTML = '';
+    d.branches.filter(function (b) { return b.active; }).forEach(function (b) {
+      var shown = !!shownPins[b.id];
+      var code = el('span', { class: 'pin-code' + (shown ? '' : ' hidden-pin') }, shown ? (b.pin || '—') : '••••••');
+      var gen = el('button', { type: 'button', class: 'btn btn-ghost btn-sm' }, 'PIN baharu');
+      gen.addEventListener('click', function () {
+        if (!armed(gen, 'Pasti? Tekan lagi')) return;
+        gen.disabled = true;
+        api('adminNewPin', { branchId: b.id }).then(function (r) {
+          shownPins[b.id] = true;
+          renderPins(r);
+          UI.toast('PIN baharu untuk ' + b.id + ' sudah aktif. Maklumkan guru cawangan ini.');
+        }).catch(function () { gen.disabled = false; });
+      });
+      host.appendChild(el('div', { class: 'pin-row' }, [
+        el('div', { class: 'pin-name' }, [el('b', {}, b.id), el('span', {}, b.name)]),
+        code,
+        el('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'aria-label': (shown ? 'Sorok' : 'Tunjuk') + ' PIN ' + b.id,
+          onclick: function () { shownPins[b.id] = !shown; renderPins(d); } }, shown ? 'Sorok' : 'Tunjuk'),
+        gen
+      ]));
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  function init() {
+    $('adNewUser').addEventListener('click', function () { openForm(null); });
+    $('adCancel').addEventListener('click', closeForm);
+    $('adRemove').addEventListener('click', remove);
+    $('adUserForm').addEventListener('submit', save);
+    ['adEmail', 'adName'].forEach(function (id) {
+      $(id).addEventListener('input', function () { var f = $(id).closest('.field'); if (f) f.classList.remove('invalid'); });
+    });
+  }
+
+  function open() {
+    closeForm();
+    shownPins = {};
+    loadUsers();
+    loadPins();
+  }
+
+  return { init: init, open: open };
+})();
+</script>
+
+</body>
+</html>
